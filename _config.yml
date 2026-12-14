@@ -41,7 +41,7 @@ collections:
     output: false
 
 nav:
-  - title: Home
+  - title: About
     url: /
   - title: Find Your Path
     url: /path/

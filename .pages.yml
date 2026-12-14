@@ -191,26 +191,6 @@ content:
       - { name: intro, label: Introduction, type: text }
       - { name: stamp_notice, label: Highlighted note, type: text }
 
-  - name: dashboard
-    label: "Page: My dashboard"
-    type: file
-    path: dashboard.md
-    fields:
-      - { name: layout, type: string, hidden: true, default: dashboard }
-      - { name: title, type: string, hidden: true, default: My dashboard }
-      - { name: eyebrow, label: Small label above greeting, type: string }
-      - { name: greeting, label: Greeting, type: string }
-      - { name: intro, label: Introduction, type: text }
-      - name: cards
-        label: "Next step: cards"
-        type: object
-        list: true
-        fields:
-          - { name: title, label: Title, type: string }
-          - { name: text, label: Text, type: text }
-          - { name: button, label: Button text, type: string }
-          - { name: link, label: Button link, type: string }
-
   - name: resources-page
     label: "Page: Resources"
     type: file

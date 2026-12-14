@@ -48,7 +48,7 @@
   function fileName(input) { return input && input.files && input.files[0] ? input.files[0].name : ''; }
   function today() { return new Date().toISOString().slice(0, 10); }
 
-  // ---------- Progress, dashboard and stamps ----------
+  // ---------- Progress and stamps ----------
   function updateAll() {
     var n = state.modules.length;
     var pct = Math.min(100, n / TOTAL * 100);

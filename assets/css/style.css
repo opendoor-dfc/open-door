@@ -129,7 +129,6 @@ label { display: block; font-weight: 650; margin: 12px 0 5px; }
   .nav nav { order: 3; flex: 1 1 100%; justify-content: flex-start; width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
   .nav nav::-webkit-scrollbar { display: none; }
   .nav nav a { white-space: nowrap; }
-  .nav .dash-btn { margin-left: auto; }
   .filters { grid-template-columns: 1fr 1fr; }
   .filters input { grid-column: 1 / -1; }
 }
@@ -144,7 +143,6 @@ label { display: block; font-weight: 650; margin: 12px 0 5px; }
   .section-head { align-items: flex-start; flex-direction: column; }
   .module, .opp { flex-direction: column; }
   .nav { padding: 11px 14px; }
-  .nav .dash-btn { padding: 8px 12px; font-size: .9rem; }
   .facts { grid-template-columns: 1fr; gap: 0; }
   .flow { justify-content: flex-start; gap: 8px; }
 }

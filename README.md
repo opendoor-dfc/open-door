@@ -13,7 +13,7 @@ Die Website ist ein **Prototyp**, entstanden im Women@Dior × UNESCO Mentoring-P
    - **Resources**: Lernplattformen, Vorlagen, Guides
    - **Events & Workshops**
    - **Foundation modules**: die 6 Module des Foundation Certificate
-   - **Page: …**: die Texte der einzelnen Seiten (Home, Foundation, Find Your Path mit den Quizfragen, Passport, Dashboard …)
+   - **Page: …**: die Texte der einzelnen Seiten (Home, Foundation, Find Your Path mit den Quizfragen, Passport …)
 4. Klicke auf einen Eintrag, ändere ihn und klicke auf **Save**. Für einen neuen Eintrag klickst du auf **Add an entry**.
 5. Nach etwa 1–2 Minuten ist die Änderung auf der Website sichtbar.
 

@@ -13,7 +13,7 @@ cards:
     link: /path/
   - label: 02 / PREPARE
     title: Foundation Certificate
-    text: Learn practical skills in six short modules.
+    text: Learn practical skills in three short modules.
     button: See the modules
     link: /foundation/
   - label: 03 / PURSUE

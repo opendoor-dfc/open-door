@@ -66,7 +66,8 @@ content:
     fields:
       - { name: number, label: Module number, type: number, required: true }
       - { name: title, label: Title, type: string, required: true }
-      - { name: summary, label: Short description, type: text }
+      - { name: summary, label: "Focus (one sentence)", type: text }
+      - { name: body, label: "Module content (lessons, activities, tasks)", type: rich-text }
 
   - name: resources
     label: Resources

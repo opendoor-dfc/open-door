@@ -8,7 +8,11 @@ layout: page
   <div id="module-list">
     {% for m in modules %}
     <div class="module">
-      <div><strong>{{ m.number }}. {{ m.title }}</strong><p class="small muted">{{ m.summary }}</p></div>
+      <div>
+        <strong>{{ m.number }}. {{ m.title }}</strong>
+        <p class="small muted">{{ m.summary }}</p>
+        {% assign body = m.content | strip %}{% if body != "" %}<div class="small">{{ m.content | markdownify }}</div>{% else %}<span class="pill">Content coming soon</span>{% endif %}
+      </div>
       <label class="checkrow"><input type="checkbox" data-module="{{ m.number }}"> <span class="small">Mark task complete</span></label>
     </div>
     {% endfor %}

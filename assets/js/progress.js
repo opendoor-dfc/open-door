@@ -7,7 +7,11 @@
   function load() {
     try {
       var s = JSON.parse(localStorage.getItem(KEY));
-      if (s && s.modules && s.apps && s.outcomes) return s;
+      if (s && s.modules && s.apps && s.outcomes) {
+        // Drop ticks for modules that no longer exist (the programme went from 6 to 3 modules).
+        s.modules = s.modules.filter(function (n) { return n >= 1 && n <= TOTAL; });
+        return s;
+      }
     } catch (e) {}
     return { modules: [], apps: [], outcomes: [] };
   }

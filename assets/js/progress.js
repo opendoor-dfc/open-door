@@ -60,11 +60,6 @@
     setText('stamp2-status', state.apps.length + ' / 5');
     var s1 = $('stamp1'); if (s1) s1.classList.toggle('earned', n >= TOTAL);
     var s2 = $('stamp2'); if (s2) s2.classList.toggle('earned', state.apps.length >= 5);
-    document.querySelectorAll('[data-submit]').forEach(function (btn) {
-      var done = state.apps.some(function (a) { return a.id === btn.dataset.submit; });
-      btn.textContent = done ? 'Submitted ✓' : 'Mark submitted';
-      btn.classList.toggle('secondary', done);
-    });
     document.querySelectorAll('input[data-module]').forEach(function (box) {
       box.checked = state.modules.indexOf(Number(box.dataset.module)) !== -1;
     });
@@ -98,7 +93,7 @@
     save();
   });
 
-  // Opportunity buttons: Save, and Mark submitted with proof in a dialog
+  // Opportunity buttons: Save, and Mark submitted, which sends proof to the team for review
   var proofDialog = $('proof-dialog'), proofFor = null;
   document.addEventListener('click', function (e) {
     var saveBtn = e.target.closest && e.target.closest('[data-save]');
@@ -107,17 +102,12 @@
     if (!sub || !proofDialog) return;
     var opp = sub.closest('.opp');
     proofFor = { id: sub.dataset.submit, title: opp ? opp.dataset.title : sub.dataset.submit };
-    var already = state.apps.some(function (a) { return a.id === proofFor.id; });
     setText('pf-opp', proofFor.title);
     $('proof-form').reset();
     $('pf-hint').hidden = true;
-    $('pf-actions').hidden = already;
-    $('pf-done').hidden = !already;
+    $('pf-actions').hidden = false;
+    $('pf-done').hidden = true;
     $('pf-send').hidden = true;
-    if (already) {
-      setText('pf-count', 'This application is already in your passport.');
-      prepareSend('pf', 'Proof of application: ' + proofFor.title, 'Opportunity: ' + proofFor.title + '\nI submitted my application. My proof is attached.');
-    }
     proofDialog.showModal();
   });
   if (proofDialog) {
@@ -128,11 +118,9 @@
       var file = fileName($('pf-file'));
       if (!file) { $('pf-hint').hidden = false; return; }
       $('pf-hint').hidden = true;
-      state.apps.push({ id: proofFor.id, title: proofFor.title, proof: file, date: new Date().toISOString() });
-      save();
+      // Nothing is saved here: proof only counts in the passport after the team has reviewed it.
       $('pf-actions').hidden = true;
       $('pf-done').hidden = false;
-      setText('pf-count', 'Applications in your passport: ' + state.apps.length + ' / 5.');
       var note = $('pf-note').value.trim();
       prepareSend('pf', 'Proof of application: ' + proofFor.title,
         'Opportunity: ' + proofFor.title + '\nSubmitted on: ' + today() + '\nProof file: ' + file + (note ? '\nNote: ' + note : '') + '\n\nMy proof is attached.');

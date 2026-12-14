@@ -97,20 +97,20 @@ layout: page
     <button type="button" class="dialog-close" data-proof-close aria-label="Close">×</button>
   </div>
   <p><strong id="pf-opp"></strong></p>
-  <p class="small muted">Add proof of your application, for example a screenshot of the confirmation email or page. It counts towards Stamp 2 in your Possibility Passport.</p>
+  <p class="small muted">Add proof of your application, for example a screenshot of the confirmation email or page. Our team reviews it before it counts in your Possibility Passport.</p>
   <label for="pf-file">Proof of application *</label>
   <input id="pf-file" type="file" accept="image/*,.pdf">
   <label for="pf-note">Note (optional)</label>
   <input id="pf-note" type="text" placeholder="e.g. submitted on the official portal">
   <p id="pf-hint" class="small" style="color:#9d4b42" hidden>Please choose a file as proof.</p>
   <div class="actions" style="margin-top:12px" id="pf-actions">
-    <button class="btn" type="submit">Save to my passport</button>
+    <button class="btn" type="submit">Send for review</button>
     <button class="btn secondary" type="button" data-proof-close>Cancel</button>
   </div>
   <div id="pf-done" hidden>
-    <p class="small" style="margin-top:12px"><strong>Added to your passport.</strong> <span id="pf-count"></span> Now send your proof to our team so we can verify it.</p>
+    <p class="small" style="margin-top:12px">Now send your proof to our team. We review it and get back to you.</p>
     {% include send-options.html prefix="pf" attach=true %}
   </div>
-  <p class="small muted" style="margin-top:10px">Your file stays on your device. This website only saves the file name in this browser. You send the file to us yourself by email.</p>
+  <p class="small muted" style="margin-top:10px">Your file stays on your device. Nothing is saved on this website. You send the file to us yourself by email.</p>
 </form>
 </dialog>

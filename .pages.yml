@@ -207,9 +207,3 @@ content:
     type: file
     path: events.md
     fields: *pagefields
-
-  - name: about
-    label: "Page: About"
-    type: file
-    path: about.md
-    fields: *pagefields

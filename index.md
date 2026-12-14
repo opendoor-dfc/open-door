@@ -2,7 +2,7 @@
 layout: home
 title: Home
 headline: Your next chapter starts here.
-intro: Find out what suits you, learn practical skills and apply for opportunities.
+intro: Find out your area of interest, learn practical skills and apply for opportunities.
 journey_title: Your journey, your pace.
 journey_subtitle: The programme has four steps. Each one builds on the one before.
 cards:

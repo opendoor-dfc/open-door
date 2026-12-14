@@ -37,8 +37,6 @@ collections:
     output: false
   opportunities:
     output: false
-  events:
-    output: false
 
 nav:
   - title: About
@@ -55,8 +53,6 @@ nav:
 footer_nav:
   - title: Resources
     url: /resources/
-  - title: Events
-    url: /events/
 
 exclude:
   - README.md

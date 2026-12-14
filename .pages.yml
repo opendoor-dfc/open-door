@@ -88,25 +88,6 @@ content:
       - { name: cost, label: Cost, type: string }
       - { name: summary, label: Short description, type: text }
 
-  - name: events
-    label: Events & Workshops
-    type: collection
-    path: _events
-    filename: "{primary}.md"
-    view:
-      fields: [title, status, date]
-    fields:
-      - { name: title, label: Title, type: string, required: true }
-      - { name: order, label: Position in list (1 = first), type: number }
-      - { name: status, label: Status, type: string }
-      - { name: target, label: For whom, type: text }
-      - { name: focus, label: Focus, type: text }
-      - { name: takeaway, label: Takeaway, type: text }
-      - { name: date, label: Date, type: date, options: { format: yyyy-MM-dd } }
-      - { name: location, label: Location, type: string }
-      - { name: body, label: Description, type: rich-text }
-
-  # ---------- Pages ----------
   - name: home
     label: "Page: Home"
     type: file
@@ -201,9 +182,3 @@ content:
       - { name: eyebrow, label: Small label above title, type: string }
       - { name: intro, label: Introduction, type: text }
       - { name: body, label: Main text, type: rich-text }
-
-  - name: events-page
-    label: "Page: Events"
-    type: file
-    path: events.md
-    fields: *pagefields

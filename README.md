@@ -11,7 +11,6 @@ Die Website ist ein **Prototyp**, entstanden im Women@Dior × UNESCO Mentoring-P
 3. Links im Menü siehst du:
    - **Opportunities**: Chancen (Praktika, Stipendien …)
    - **Resources**: Lernplattformen, Vorlagen, Guides
-   - **Events & Workshops**
    - **Foundation modules**: die 6 Module des Foundation Certificate
    - **Page: …**: die Texte der einzelnen Seiten (Home, Foundation, Find Your Path mit den Quizfragen, Passport …)
 4. Klicke auf einen Eintrag, ändere ihn und klicke auf **Save**. Für einen neuen Eintrag klickst du auf **Add an entry**.
@@ -38,6 +37,6 @@ Die Website ist ein **Prototyp**, entstanden im Women@Dior × UNESCO Mentoring-P
 ## Technik (für Neugierige)
 
 - [Jekyll](https://jekyllrb.com) mit GitHub Pages; der Build passiert automatisch bei jeder Änderung.
-- Inhalte liegen in `_opportunities/`, `_resources/`, `_events/` und `_modules/`, die Seitentexte in `*.md`.
+- Inhalte liegen in `_opportunities/`, `_resources/` und `_modules/`, die Seitentexte in `*.md`.
 - Das Aussehen steckt in `assets/css/style.css`, die Layouts in `_layouts/`.
 - Die Editor-Formulare sind in `.pages.yml` definiert.

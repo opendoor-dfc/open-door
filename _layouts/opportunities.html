@@ -85,11 +85,16 @@ layout: page
     <button class="btn" type="submit">Send for review</button>
     <button class="btn secondary" type="button" data-share-close>Cancel</button>
   </div>
-  <p class="small muted">Your email app opens with a prepared message to {{ site.contact_email }}. You send it from your own address, so we can reply to you. Nothing is stored on this website. We review every submission before it is published.</p>
-  <div id="sh-fallback" class="notice" hidden>
-    <p>Did your email app not open? Copy the text and send it to <strong>{{ site.contact_email }}</strong>.</p>
-    <button type="button" class="btn secondary" id="sh-copy" style="margin-top:8px">Copy text</button>
-    <span id="sh-copied" class="small" hidden> Copied.</span>
+  <p class="small muted">Next, choose how to send a prepared email to {{ site.contact_email }}. You send it from your own address, so we can reply to you. Nothing is stored on this website. We review every submission before it is published.</p>
+  <div id="sh-send" class="notice" hidden>
+    <p><strong>How do you want to send it?</strong></p>
+    <div class="actions" style="margin-top:10px">
+      <a class="btn" id="sh-gmail" href="#" target="_blank" rel="noopener">Gmail</a>
+      <a class="btn" id="sh-outlook" href="#" target="_blank" rel="noopener">Outlook</a>
+      <a class="btn secondary" id="sh-mailapp" href="#">Email app</a>
+      <button type="button" class="btn secondary" id="sh-copy">Copy text</button>
+    </div>
+    <p class="small" id="sh-copied" hidden style="margin-top:8px">Copied. Paste it into an email to <strong>{{ site.contact_email }}</strong>.</p>
   </div>
 </form>
 </dialog>

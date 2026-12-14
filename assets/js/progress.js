@@ -135,7 +135,7 @@
   if (share && dialog) {
     var val = function (id) { return ($(id).value || '').trim(); };
     document.querySelectorAll('[data-share-open]').forEach(function (b) {
-      b.addEventListener('click', function () { $('sh-fallback').hidden = true; dialog.showModal(); $('sh-name').focus(); });
+      b.addEventListener('click', function () { $('sh-send').hidden = true; dialog.showModal(); $('sh-name').focus(); });
     });
     document.querySelectorAll('[data-share-close]').forEach(function (b) {
       b.addEventListener('click', function () { dialog.close(); });
@@ -157,12 +157,20 @@
         '',
         'Suggested by: ' + val('sh-name') + (val('sh-role') ? ' (' + val('sh-role') + ')' : '')
       ].join('\n');
-      $('sh-fallback').hidden = false;
-      location.href = 'mailto:' + share.dataset.email + '?subject=' + encodeURIComponent('Opportunity for OPEN DOOR: ' + val('sh-title')) + '&body=' + encodeURIComponent(mailText);
+      // Offer several ways to send: webmail links avoid the "no app associated" error on computers without an email app.
+      var to = share.dataset.email, subject = 'Opportunity for OPEN DOOR: ' + val('sh-title');
+      var enc = encodeURIComponent;
+      $('sh-gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + enc(to) + '&su=' + enc(subject) + '&body=' + enc(mailText);
+      $('sh-outlook').href = 'https://outlook.live.com/mail/0/deeplink/compose?to=' + enc(to) + '&subject=' + enc(subject) + '&body=' + enc(mailText);
+      $('sh-mailapp').href = 'mailto:' + to + '?subject=' + enc(subject) + '&body=' + enc(mailText);
+      $('sh-copied').hidden = true;
+      $('sh-send').hidden = false;
+      $('sh-send').scrollIntoView({ block: 'nearest' });
     });
     $('sh-copy').addEventListener('click', function () {
       var done = function () { $('sh-copied').hidden = false; };
-      if (navigator.clipboard) navigator.clipboard.writeText(mailText).then(done, function () {});
+      var text = 'To: ' + share.dataset.email + '\n\n' + mailText;
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
     });
   }
 

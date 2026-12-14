@@ -18,7 +18,7 @@ cards:
     link: /foundation/
   - label: 03 / PURSUE
     title: Opportunities Hub
-    text: Apply for certifications, internships, fellowships and scholarships.
+    text: Find scholarships, internships, free courses and competitions.
     button: Browse opportunities
     link: /opportunities/
   - label: 04 / TRACK

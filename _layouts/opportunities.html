@@ -2,15 +2,15 @@
 layout: page
 ---
 {% assign opps = site.opportunities | sort: "title" %}
+<div class="tabs" role="tablist" aria-label="Topics">
+  <button type="button" class="tab" role="tab" data-topic="" aria-selected="true">All</button>
+  {% for t in page.topics %}<button type="button" class="tab" role="tab" data-topic="{{ t }}" aria-selected="false">{{ t }}</button>{% endfor %}
+</div>
 <div class="filters" role="search">
-  <input id="search" type="search" placeholder="Search by title, provider or keyword" aria-label="Search opportunities">
+  <input id="search" type="search" placeholder="Search by title, subject or keyword" aria-label="Search opportunities">
   <select id="type-filter" aria-label="Filter by opportunity type">
     <option value="">All types</option>
     {% for t in page.types %}<option>{{ t }}</option>{% endfor %}
-  </select>
-  <select id="topic-filter" aria-label="Filter by topic">
-    <option value="">All topics</option>
-    {% for t in page.topics %}<option>{{ t }}</option>{% endfor %}
   </select>
   <select id="region-filter" aria-label="Filter by region">
     <option value="">All regions</option>
@@ -18,17 +18,35 @@ layout: page
   </select>
 </div>
 {% if page.demo_notice %}<div class="notice"><p>{{ page.demo_notice }}</p></div>{% endif %}
+<p class="small muted" id="opp-count" aria-live="polite"></p>
 <div id="opp-list" class="card">
   {% for o in opps %}
   {% assign oid = o.path | split: "/" | last | remove: ".md" %}{% assign oregions = o.region | join: " " %}
-  <div class="opp" data-id="{{ oid }}" data-type="{{ o.type }}" data-topic="{{ o.topic }}" data-region="{{ o.region | join: '|' }}" data-search="{{ o.title | append: ' ' | append: o.provider | append: ' ' | append: o.topic | append: ' ' | append: oregions | downcase | escape }}">
+  <div class="opp" data-id="{{ oid }}" data-type="{{ o.type }}" data-topic="{{ o.topic }}" data-region="{{ o.region | join: '|' }}" data-search="{{ o.title | append: ' ' | append: o.subtopic | append: ' ' | append: o.specialty | append: ' ' | append: o.topic | append: ' ' | append: oregions | downcase | escape }}">
     <div>
-      <span class="pill">{{ o.type }}</span><span class="pill">{{ o.topic }}</span>{% for r in o.region %}<span class="pill">{{ r }}</span>{% endfor %}
+      <span class="pill">{{ o.type }}</span>{% if o.subtopic %}<span class="pill">{{ o.subtopic }}</span>{% endif %}{% for r in o.region %}<span class="pill">{{ r }}</span>{% endfor %}{% if o.verified %}<span class="pill verified">Verified ✓</span>{% endif %}
       <h3>{{ o.title }}</h3>
-      <div class="small muted">{{ o.provider }} · {{ o.mode }} · {{ o.cost }}</div>
       <p class="small">{{ o.description }}</p>
-      <strong class="small">{{ o.deadline }}</strong>
-      {% if o.example %}<p class="small muted">Demo item — no official link or eligibility verification.</p>{% endif %}
+      <ul class="stickers" aria-label="Key facts">
+        {% if o.mode %}<li><b>Mode</b> {{ o.mode }}</li>{% endif %}
+        {% if o.duration %}<li><b>Duration</b> {{ o.duration }}</li>{% endif %}
+        {% if o.cost %}<li><b>Cost</b> {{ o.cost }}</li>{% endif %}
+        {% if o.opens %}<li><b>Opens</b> {{ o.opens }}</li>{% endif %}
+        {% if o.deadline %}<li><b>Deadline</b> {{ o.deadline }}</li>{% endif %}
+        {% if o.ielts %}<li><b>IELTS</b> {{ o.ielts }}</li>{% endif %}
+      </ul>
+      {% if o.who or o.requirements or o.location %}
+      <details class="small">
+        <summary>Who can apply &amp; requirements</summary>
+        <dl class="facts">
+          {% if o.who %}<dt>Who can apply</dt><dd>{{ o.who }}</dd>{% endif %}
+          {% if o.location %}<dt>Location</dt><dd>{{ o.location }}</dd>{% endif %}
+          {% if o.specialty %}<dt>Focus</dt><dd>{{ o.specialty }}</dd>{% endif %}
+          {% if o.requirements %}<dt>Requirements</dt><dd>{{ o.requirements }}</dd>{% endif %}
+        </dl>
+      </details>
+      {% endif %}
+      {% if o.suggested_by %}<p class="small muted">Suggested by {{ o.suggested_by }}</p>{% endif %}
       {% if o.link contains "http" %}<p class="small"><a href="{{ o.link }}" rel="noopener" target="_blank">Official page</a></p>{% endif %}
     </div>
     <div class="row">
@@ -37,12 +55,25 @@ layout: page
     </div>
   </div>
   {% endfor %}
-  <p id="opp-empty" hidden>No results. Try removing a filter or changing your search.</p>
+  <p id="opp-empty" hidden>No opportunities here yet. Try another topic or filter, or <a href="#share">share one with us</a>.</p>
 </div>
-{% if page.share_title %}
-<div class="card" style="margin-top:14px">
+
+<form class="card" id="share" style="margin-top:14px" novalidate data-email="{{ site.contact_email }}">
   <h3>{{ page.share_title }}</h3>
   <p>{{ page.share_text }}</p>
-  <a class="btn secondary" href="mailto:{{ site.contact_email }}?subject=Opportunity%20for%20OPEN%20DOOR&amp;body=Title%3A%20%0AOrganisation%3A%20%0AShort%20description%3A%20%0AOfficial%20link%3A%20%0A">Share an opportunity</a>
-</div>
-{% endif %}
+  <div class="form-grid">
+    <div><label for="sh-name">Your name</label><input id="sh-name" type="text" autocomplete="name"></div>
+    <div><label for="sh-role">Your role</label><input id="sh-role" type="text" placeholder="e.g. Ambassador, student, teacher"></div>
+    <div><label for="sh-title">Opportunity title *</label><input id="sh-title" type="text" required></div>
+    <div><label for="sh-link">Official link *</label><input id="sh-link" type="url" placeholder="https://" required></div>
+    <div><label for="sh-type">Category</label><select id="sh-type">{% for t in page.types %}<option>{{ t }}</option>{% endfor %}</select></div>
+    <div><label for="sh-mode">Delivery mode</label><select id="sh-mode"><option>Online</option><option>Offline</option><option>Hybrid</option></select></div>
+    <div><label for="sh-duration">Duration</label><input id="sh-duration" type="text" placeholder="e.g. 4 weeks"></div>
+    <div><label for="sh-topic">Topic</label><select id="sh-topic">{% for t in page.topics %}<option>{{ t }}</option>{% endfor %}</select></div>
+  </div>
+  <label for="sh-why">Why do you recommend it?</label>
+  <textarea id="sh-why" rows="3" placeholder="Who is it for, what does it offer, what do you need to apply?"></textarea>
+  <p id="sh-hint" class="small" style="color:#9d4b42" hidden>Please add at least the title and the official link.</p>
+  <button class="btn" type="submit" style="margin-top:12px">Send for review</button>
+  <p class="small muted">This opens an email to our team. Nothing is stored on this website. We review every submission before it is published.</p>
+</form>

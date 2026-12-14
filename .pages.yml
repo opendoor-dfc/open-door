@@ -13,20 +13,33 @@ content:
     path: _opportunities
     filename: "{primary}.md"
     view:
-      fields: [title, type, topic, region]
+      fields: [title, topic, type, verified]
     fields:
       - { name: title, label: Title, type: string, required: true }
-      - { name: provider, label: Provider / organisation, type: string }
-      - name: type
-        label: Type
-        type: select
-        options:
-          values: [Free certification, Internship, Fellowship, Scholarship]
       - name: topic
         label: Topic
         type: select
+        required: true
         options:
-          values: [Employment, Entrepreneurship, Leadership, Sustainability]
+          values: [Science, Commerce, Humanities, Cross-disciplinary]
+      - name: type
+        label: Type
+        type: select
+        required: true
+        options:
+          values: [Scholarships, Internships & Fellowships, Free Courses & Certifications, Competitions & Challenges]
+      - { name: subtopic, label: "Subject (e.g. Biology, Finance, Law, Leadership)", type: string }
+      - { name: specialty, label: Focus / specialisation, type: string }
+      - { name: description, label: Short description, type: text }
+      - { name: link, label: Official link, type: string, description: "Full address starting with https://" }
+      - { name: who, label: Who can apply, type: text }
+      - { name: duration, label: Duration, type: string }
+      - name: mode
+        label: Mode
+        type: select
+        options:
+          values: [Online, Offline, Hybrid]
+      - { name: location, label: Location, type: string }
       - name: region
         label: Region(s)
         type: select
@@ -34,12 +47,13 @@ content:
         options:
           multiple: true
           values: [Worldwide, Africa, Asia, Europe, Latin America, Middle East, North America, Oceania]
-      - { name: mode, label: "Mode (Online, Hybrid, On-site)", type: string }
-      - { name: cost, label: Cost or funding, type: string }
-      - { name: deadline, label: Deadline, type: string, description: "e.g. 30 June 2027 or Open enrolment" }
-      - { name: description, label: Short description, type: text }
-      - { name: link, label: Official link, type: string, description: "Full address starting with https://" }
-      - { name: example, label: Demo entry (not a real offer), type: boolean, default: false }
+      - { name: cost, label: Cost, type: string }
+      - { name: opens, label: Applications open, type: string }
+      - { name: deadline, label: Deadline, type: string }
+      - { name: ielts, label: "IELTS required?", type: string }
+      - { name: requirements, label: Requirements & preparation, type: text }
+      - { name: verified, label: "Verified (tick only after checking the official page)", type: boolean, default: false }
+      - { name: suggested_by, label: "Suggested by (name and role, optional)", type: string }
 
   - name: modules
     label: Foundation modules
@@ -160,10 +174,10 @@ content:
       - { name: intro, label: Introduction, type: text }
       - { name: demo_notice, label: Highlighted note, type: text }
       - { name: types, label: Type filter options, type: string, list: true }
-      - { name: topics, label: Topic filter options, type: string, list: true }
+      - { name: topics, label: Topic tabs, type: string, list: true }
       - { name: regions, label: Region filter options, type: string, list: true }
-      - { name: share_title, label: "Share box: title", type: string }
-      - { name: share_text, label: "Share box: text", type: text }
+      - { name: share_title, label: "Share form: title", type: string }
+      - { name: share_text, label: "Share form: text", type: text }
 
   - name: passport
     label: "Page: Passport"

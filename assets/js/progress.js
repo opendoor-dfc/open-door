@@ -90,8 +90,10 @@
     alert('Outcome added to this browser demo. A production site must securely upload and review the evidence.');
   });
 
-  // ---------- Opportunity search and filters ----------
-  var search = $('search'), typeF = $('type-filter'), topicF = $('topic-filter'), regF = $('region-filter');
+  // ---------- Opportunity topics, search and filters ----------
+  var search = $('search'), typeF = $('type-filter'), regF = $('region-filter');
+  var tabs = document.querySelectorAll('.tab[data-topic]');
+  var topic = '';
   // Opportunities marked "Worldwide" show up for every region.
   function matchesRegion(o, r) {
     if (!r) return true;
@@ -99,26 +101,51 @@
     return regions.indexOf(r) !== -1 || regions.indexOf('Worldwide') !== -1;
   }
   function filterOpps() {
-    var q = (search.value || '').toLowerCase(), t = typeF.value, s = topicF.value, r = regF ? regF.value : '', shown = 0;
+    var q = (search.value || '').toLowerCase(), t = typeF.value, r = regF ? regF.value : '', shown = 0;
     document.querySelectorAll('.opp').forEach(function (o) {
-      var ok = (!q || o.dataset.search.indexOf(q) !== -1) && (!t || o.dataset.type === t) && (!s || o.dataset.topic === s) && matchesRegion(o, r);
+      var ok = (!q || o.dataset.search.indexOf(q) !== -1) && (!t || o.dataset.type === t) && (!topic || o.dataset.topic === topic) && matchesRegion(o, r);
       o.hidden = !ok;
       if (ok) shown++;
     });
     var empty = $('opp-empty'); if (empty) empty.hidden = shown > 0;
+    setText('opp-count', shown === 1 ? '1 opportunity' : shown + ' opportunities');
   }
-  if (search && typeF && topicF) {
+  function selectTopic(value) {
+    topic = value;
+    tabs.forEach(function (tab) { tab.setAttribute('aria-selected', tab.dataset.topic === value ? 'true' : 'false'); });
+    filterOpps();
+  }
+  if (search && typeF) {
     search.addEventListener('input', filterOpps);
     typeF.addEventListener('change', filterOpps);
-    topicF.addEventListener('change', filterOpps);
     if (regF) regF.addEventListener('change', filterOpps);
+    tabs.forEach(function (tab) { tab.addEventListener('click', function () { selectTopic(tab.dataset.topic); }); });
     // The quiz result links here with ?topic=… so the matching topic is preselected.
     var wanted = new URLSearchParams(location.search).get('topic');
-    if (wanted && [].some.call(topicF.options, function (o) { return o.value === wanted; })) {
-      topicF.value = wanted;
-      filterOpps();
-    }
+    var known = [].some.call(tabs, function (tab) { return tab.dataset.topic === wanted; });
+    selectTopic(wanted && known ? wanted : '');
   }
+
+  // ---------- Share an opportunity: opens a prepared email, nothing is stored ----------
+  var share = $('share');
+  if (share) share.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var val = function (id) { return ($(id).value || '').trim(); };
+    if (!val('sh-title') || !val('sh-link')) { $('sh-hint').hidden = false; return; }
+    $('sh-hint').hidden = true;
+    var body = [
+      'Opportunity title: ' + val('sh-title'),
+      'Official link: ' + val('sh-link'),
+      'Topic: ' + val('sh-topic'),
+      'Category: ' + val('sh-type'),
+      'Delivery mode: ' + val('sh-mode'),
+      'Duration: ' + val('sh-duration'),
+      'Why I recommend it: ' + val('sh-why'),
+      '',
+      'Suggested by: ' + val('sh-name') + (val('sh-role') ? ' (' + val('sh-role') + ')' : '')
+    ].join('\n');
+    location.href = 'mailto:' + share.dataset.email + '?subject=' + encodeURIComponent('Opportunity for OPEN DOOR: ' + val('sh-title')) + '&body=' + encodeURIComponent(body);
+  });
 
   // ---------- Find Your Path quiz (nothing is saved) ----------
   var questions = window.OD_QUIZ, fields = window.OD_QUIZ_FIELDS;

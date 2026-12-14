@@ -12,7 +12,7 @@ url: ""
 # Prototype phase: keep the site out of search engines.
 # Set to false only after the legal notice (Impressum) and privacy policy are in place.
 prototype: true
-prototype_note: "Prototype note: sample opportunities and progress in this demo are illustrative only. A live site must use reviewed listings and secure accounts."
+prototype_note: "Prototype: opportunities are collected by our team and are still being reviewed. Always check the official page. A live site must use reviewed listings and secure accounts."
 
 contact_email: "opendoors.dfc@gmail.com"
 

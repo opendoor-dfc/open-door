@@ -163,3 +163,13 @@ label { display: block; font-weight: 650; margin: 12px 0 5px; }
 @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } .tabs { flex-wrap: nowrap; overflow-x: auto; } .tab { white-space: nowrap; } }
 .opp > .row { flex-wrap: nowrap; flex-shrink: 0; }
 @media (max-width: 560px) { .opp > .row { flex-wrap: wrap; } }
+
+/* Share an opportunity: button next to the topic tabs and the dialog */
+.tabs-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 18px 0 4px; }
+.tabs-row .tabs { margin: 0; }
+.share-open { white-space: nowrap; }
+.linklike { border: 0; background: none; padding: 0; color: var(--green); text-decoration: underline; font: inherit; cursor: pointer; }
+#share-dialog { width: min(760px, 100% - 28px); border: 0; border-radius: 15px; padding: 22px; background: var(--paper); color: var(--ink); box-shadow: 0 20px 60px #0004; }
+#share-dialog::backdrop { background: #18372b80; }
+.dialog-close { border: 0; background: none; font-size: 1.8rem; line-height: 1; color: var(--muted); cursor: pointer; padding: 0 4px; }
+@media (max-width: 560px) { .tabs-row { flex-direction: column; align-items: stretch; } .tabs-row > * { min-width: 0; max-width: 100%; } .share-open { width: 100%; } #share-dialog { padding: 16px; } }

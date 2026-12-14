@@ -130,26 +130,41 @@
     selectTopic(wanted && known ? wanted : '');
   }
 
-  // ---------- Share an opportunity: opens a prepared email, nothing is stored ----------
-  var share = $('share');
-  if (share) share.addEventListener('submit', function (e) {
-    e.preventDefault();
+  // ---------- Share an opportunity: a dialog that opens a prepared email, nothing is stored ----------
+  var share = $('share'), dialog = $('share-dialog'), mailText = '';
+  if (share && dialog) {
     var val = function (id) { return ($(id).value || '').trim(); };
-    if (!val('sh-title') || !val('sh-link')) { $('sh-hint').hidden = false; return; }
-    $('sh-hint').hidden = true;
-    var body = [
-      'Opportunity title: ' + val('sh-title'),
-      'Official link: ' + val('sh-link'),
-      'Topic: ' + val('sh-topic'),
-      'Category: ' + val('sh-type'),
-      'Delivery mode: ' + val('sh-mode'),
-      'Duration: ' + val('sh-duration'),
-      'Why I recommend it: ' + val('sh-why'),
-      '',
-      'Suggested by: ' + val('sh-name') + (val('sh-role') ? ' (' + val('sh-role') + ')' : '')
-    ].join('\n');
-    location.href = 'mailto:' + share.dataset.email + '?subject=' + encodeURIComponent('Opportunity for OPEN DOOR: ' + val('sh-title')) + '&body=' + encodeURIComponent(body);
-  });
+    document.querySelectorAll('[data-share-open]').forEach(function (b) {
+      b.addEventListener('click', function () { $('sh-fallback').hidden = true; dialog.showModal(); $('sh-name').focus(); });
+    });
+    document.querySelectorAll('[data-share-close]').forEach(function (b) {
+      b.addEventListener('click', function () { dialog.close(); });
+    });
+    // Clicking the dimmed backdrop closes the dialog too.
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+    share.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!val('sh-title') || !val('sh-link')) { $('sh-hint').hidden = false; return; }
+      $('sh-hint').hidden = true;
+      mailText = [
+        'Opportunity title: ' + val('sh-title'),
+        'Official link: ' + val('sh-link'),
+        'Topic: ' + val('sh-topic'),
+        'Category: ' + val('sh-type'),
+        'Delivery mode: ' + val('sh-mode'),
+        'Duration: ' + val('sh-duration'),
+        'Why I recommend it: ' + val('sh-why'),
+        '',
+        'Suggested by: ' + val('sh-name') + (val('sh-role') ? ' (' + val('sh-role') + ')' : '')
+      ].join('\n');
+      $('sh-fallback').hidden = false;
+      location.href = 'mailto:' + share.dataset.email + '?subject=' + encodeURIComponent('Opportunity for OPEN DOOR: ' + val('sh-title')) + '&body=' + encodeURIComponent(mailText);
+    });
+    $('sh-copy').addEventListener('click', function () {
+      var done = function () { $('sh-copied').hidden = false; };
+      if (navigator.clipboard) navigator.clipboard.writeText(mailText).then(done, function () {});
+    });
+  }
 
   // ---------- Find Your Path quiz (nothing is saved) ----------
   var questions = window.OD_QUIZ, fields = window.OD_QUIZ_FIELDS;

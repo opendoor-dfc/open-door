@@ -2,9 +2,12 @@
 layout: page
 ---
 {% assign opps = site.opportunities | sort: "title" %}
-<div class="tabs" role="tablist" aria-label="Topics">
-  <button type="button" class="tab" role="tab" data-topic="" aria-selected="true">All</button>
-  {% for t in page.topics %}<button type="button" class="tab" role="tab" data-topic="{{ t }}" aria-selected="false">{{ t }}</button>{% endfor %}
+<div class="tabs-row">
+  <div class="tabs" role="tablist" aria-label="Topics">
+    <button type="button" class="tab" role="tab" data-topic="" aria-selected="true">All</button>
+    {% for t in page.topics %}<button type="button" class="tab" role="tab" data-topic="{{ t }}" aria-selected="false">{{ t }}</button>{% endfor %}
+  </div>
+  <button type="button" class="btn gold share-open" data-share-open aria-haspopup="dialog">+ Share an opportunity</button>
 </div>
 <div class="filters" role="search">
   <input id="search" type="search" placeholder="Search by title, subject or keyword" aria-label="Search opportunities">
@@ -55,12 +58,16 @@ layout: page
     </div>
   </div>
   {% endfor %}
-  <p id="opp-empty" hidden>No opportunities here yet. Try another topic or filter, or <a href="#share">share one with us</a>.</p>
+  <p id="opp-empty" hidden>No opportunities here yet. Try another topic or filter, or <button type="button" class="linklike" data-share-open>share one with us</button>.</p>
 </div>
 
-<form class="card" id="share" style="margin-top:14px" novalidate data-email="{{ site.contact_email }}">
-  <h3>{{ page.share_title }}</h3>
-  <p>{{ page.share_text }}</p>
+<dialog id="share-dialog" aria-labelledby="share-title">
+<form id="share" novalidate data-email="{{ site.contact_email }}">
+  <div class="row space" style="align-items:flex-start">
+    <h3 id="share-title" style="margin:0">{{ page.share_title }}</h3>
+    <button type="button" class="dialog-close" data-share-close aria-label="Close">×</button>
+  </div>
+  <p class="muted">{{ page.share_text }}</p>
   <div class="form-grid">
     <div><label for="sh-name">Your name</label><input id="sh-name" type="text" autocomplete="name"></div>
     <div><label for="sh-role">Your role</label><input id="sh-role" type="text" placeholder="e.g. Ambassador, student, teacher"></div>
@@ -74,6 +81,15 @@ layout: page
   <label for="sh-why">Why do you recommend it?</label>
   <textarea id="sh-why" rows="3" placeholder="Who is it for, what does it offer, what do you need to apply?"></textarea>
   <p id="sh-hint" class="small" style="color:#9d4b42" hidden>Please add at least the title and the official link.</p>
-  <button class="btn" type="submit" style="margin-top:12px">Send for review</button>
-  <p class="small muted">This opens an email to our team. Nothing is stored on this website. We review every submission before it is published.</p>
+  <div class="actions" style="margin-top:12px">
+    <button class="btn" type="submit">Send for review</button>
+    <button class="btn secondary" type="button" data-share-close>Cancel</button>
+  </div>
+  <p class="small muted">Your email app opens with a prepared message to {{ site.contact_email }}. You send it from your own address, so we can reply to you. Nothing is stored on this website. We review every submission before it is published.</p>
+  <div id="sh-fallback" class="notice" hidden>
+    <p>Did your email app not open? Copy the text and send it to <strong>{{ site.contact_email }}</strong>.</p>
+    <button type="button" class="btn secondary" id="sh-copy" style="margin-top:8px">Copy text</button>
+    <span id="sh-copied" class="small" hidden> Copied.</span>
+  </div>
 </form>
+</dialog>

@@ -116,6 +116,11 @@ label { display: block; font-weight: 650; margin: 12px 0 5px; }
 .site-footer p { margin: 0 0 6px; }
 .site-footer nav { margin-top: 8px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
 .site-footer a { color: var(--green); }
+.social { display: flex; gap: 14px; justify-content: center; margin: 12px 0 4px; }
+.social a { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--green); background: #fff; border: 1px solid var(--line); }
+.social a:hover { color: #fff; background: var(--green); border-color: var(--green); }
+.social a:hover svg path, .social a:hover svg rect[fill="#fff"], .social a:hover svg circle[fill="#fff"] { fill: var(--green); }
+.social svg { width: 22px; height: 22px; }
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 850px) {

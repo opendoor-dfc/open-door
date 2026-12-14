@@ -16,6 +16,15 @@ prototype_note: "Prototype: opportunities are collected by our team and are stil
 
 contact_email: "opendoorwad@gmail.com"
 
+# Social media links shown as icons in the footer.
+social:
+  - name: LinkedIn
+    url: https://www.linkedin.com/company/open-doorwad/
+  - name: Instagram
+    url: https://www.instagram.com/p/DgxWLjNI1Lr/
+  - name: Facebook
+    url: https://www.facebook.com/people/Open-Door/61597524622922/
+
 permalink: pretty
 markdown: kramdown
 kramdown:

@@ -1,7 +1,7 @@
 ---
 layout: opportunities
 title: Opportunities Hub
-eyebrow: Step 03 · Pursue
+eyebrow: Step 03 · Shape
 intro: Scholarships, internships, free courses and competitions from organisations around the world.
 demo_notice: Our team is still reviewing these listings. Dates and requirements change every year, so always check the official page before you apply.
 topics: [Science, Commerce, Humanities, Cross-disciplinary]

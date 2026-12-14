@@ -11,12 +11,12 @@ cards:
     text: Find out which subjects and careers suit you.
     button: Take a career quiz
     link: /path/
-  - label: 02 / PREPARE
+  - label: 02 / DEVELOP
     title: Foundation Certificate
     text: Learn practical skills in three short modules.
     button: See the modules
     link: /foundation/
-  - label: 03 / PURSUE
+  - label: 03 / SHAPE
     title: Opportunities Hub
     text: Find scholarships, internships, free courses and competitions.
     button: Browse opportunities

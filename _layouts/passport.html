@@ -15,8 +15,13 @@ layout: page
   <input id="outcome-name" type="text" placeholder="Enter programme or opportunity name">
   <label for="outcome-type">Outcome</label>
   <select id="outcome-type"><option value="received">I received an offer / selection</option><option value="completed">I completed the opportunity</option></select>
-  <label for="outcome-proof">Evidence file name (prototype only)</label>
-  <input id="outcome-proof" type="text" placeholder="e.g. offer-letter.pdf">
+  <label for="outcome-file">Proof (offer letter, certificate or confirmation) *</label>
+  <input id="outcome-file" type="file" accept="image/*,.pdf">
+  <p id="outcome-hint" class="small" style="color:#9d4b42" hidden>Please enter the opportunity name and choose a file.</p>
   <button class="btn" style="margin-top:14px" type="submit">Add outcome to passport</button>
-  <p class="small muted">In a live product, this requires secure file upload and a defined review process. This demo stores only the entered file name in this browser.</p>
+  <div id="outcome-done" hidden>
+    <p class="small" style="margin-top:12px"><strong>Added to your passport.</strong> Now send your proof to our team so we can verify it.</p>
+    {% include send-options.html prefix="oc" attach=true %}
+  </div>
+  <p class="small muted">Your file stays on your device. This website only saves the file name in this browser. You send the file to us yourself by email.</p>
 </form>

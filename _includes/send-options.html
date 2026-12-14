@@ -1,0 +1,11 @@
+<div id="{{ include.prefix }}-send" class="notice" hidden>
+  <p><strong>How do you want to send it?</strong></p>
+  {% if include.attach %}<p class="small" style="margin-top:4px">Please attach the file you selected before you press send.</p>{% endif %}
+  <div class="actions" style="margin-top:10px">
+    <a class="btn" id="{{ include.prefix }}-gmail" href="#" target="_blank" rel="noopener">Gmail</a>
+    <a class="btn" id="{{ include.prefix }}-outlook" href="#" target="_blank" rel="noopener">Outlook</a>
+    <a class="btn secondary" id="{{ include.prefix }}-mailapp" href="#">Email app</a>
+    <button type="button" class="btn secondary" id="{{ include.prefix }}-copy">Copy text</button>
+  </div>
+  <p class="small" id="{{ include.prefix }}-copied" hidden style="margin-top:8px">Copied. Paste it into an email to <strong>{{ site.contact_email }}</strong>.</p>
+</div>

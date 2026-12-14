@@ -25,6 +25,29 @@
   function $(id) { return document.getElementById(id); }
   function setText(id, text) { var e = $(id); if (e) e.textContent = text; }
 
+  // Fill a send-options block (_includes/send-options.html): webmail compose links, email app and copy.
+  // Browsers cannot attach files to these links, so the person attaches proof files herself.
+  var sendTexts = {};
+  function prepareSend(prefix, subject, text) {
+    var to = window.OD_EMAIL || '', enc = encodeURIComponent;
+    sendTexts[prefix] = 'To: ' + to + '\nSubject: ' + subject + '\n\n' + text;
+    $(prefix + '-gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + enc(to) + '&su=' + enc(subject) + '&body=' + enc(text);
+    $(prefix + '-outlook').href = 'https://outlook.live.com/mail/0/deeplink/compose?to=' + enc(to) + '&subject=' + enc(subject) + '&body=' + enc(text);
+    $(prefix + '-mailapp').href = 'mailto:' + to + '?subject=' + enc(subject) + '&body=' + enc(text);
+    $(prefix + '-copied').hidden = true;
+    $(prefix + '-send').hidden = false;
+    $(prefix + '-send').scrollIntoView({ block: 'nearest' });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[id$="-copy"]');
+    if (!b) return;
+    var prefix = b.id.slice(0, -5);
+    if (!sendTexts[prefix] || !navigator.clipboard) return;
+    navigator.clipboard.writeText(sendTexts[prefix]).then(function () { $(prefix + '-copied').hidden = false; }, function () {});
+  });
+  function fileName(input) { return input && input.files && input.files[0] ? input.files[0].name : ''; }
+  function today() { return new Date().toISOString().slice(0, 10); }
+
   // ---------- Progress, dashboard and stamps ----------
   function updateAll() {
     var n = state.modules.length;
@@ -37,6 +60,11 @@
     setText('stamp2-status', state.apps.length + ' / 5');
     var s1 = $('stamp1'); if (s1) s1.classList.toggle('earned', n >= TOTAL);
     var s2 = $('stamp2'); if (s2) s2.classList.toggle('earned', state.apps.length >= 5);
+    document.querySelectorAll('[data-submit]').forEach(function (btn) {
+      var done = state.apps.some(function (a) { return a.id === btn.dataset.submit; });
+      btn.textContent = done ? 'Submitted ✓' : 'Mark submitted';
+      btn.classList.toggle('secondary', done);
+    });
     document.querySelectorAll('input[data-module]').forEach(function (box) {
       box.checked = state.modules.indexOf(Number(box.dataset.module)) !== -1;
     });
@@ -49,6 +77,9 @@
     var items = [];
     if (state.modules.length >= TOTAL) items.push('Foundation Certificate completed. Stamp 1 earned.');
     if (state.apps.length >= 5) items.push('Five applications submitted with evidence. Stamp 2 earned.');
+    state.apps.forEach(function (a) {
+      items.push('Applied: ' + (a.title || a.id) + (a.date ? ' on ' + a.date.slice(0, 10) : '') + ' (proof: ' + a.proof + ').');
+    });
     state.outcomes.forEach(function (o) {
       items.push(o.name + ': ' + (o.type === 'received' ? 'Opportunity received' : 'Opportunity completed') + ' (evidence file: ' + o.proof + ').');
     });
@@ -67,31 +98,60 @@
     save();
   });
 
-  // Opportunity buttons
+  // Opportunity buttons: Save, and Mark submitted with proof in a dialog
+  var proofDialog = $('proof-dialog'), proofFor = null;
   document.addEventListener('click', function (e) {
     var saveBtn = e.target.closest && e.target.closest('[data-save]');
     if (saveBtn) { alert('Saved in this prototype session. A live site would store this in your account.'); return; }
     var sub = e.target.closest && e.target.closest('[data-submit]');
-    if (!sub) return;
-    var id = sub.dataset.submit;
-    if (state.apps.some(function (a) { return a.id === id; })) { alert('This demo opportunity is already marked submitted.'); return; }
-    var proof = prompt('Enter a proof file name (demo only), e.g. confirmation.png');
-    if (!proof) return;
-    state.apps.push({ id: id, proof: proof, date: new Date().toISOString() });
-    save();
-    alert('Marked as submitted with a proof-file name. This is not a selection or offer.');
+    if (!sub || !proofDialog) return;
+    var opp = sub.closest('.opp');
+    proofFor = { id: sub.dataset.submit, title: opp ? opp.dataset.title : sub.dataset.submit };
+    var already = state.apps.some(function (a) { return a.id === proofFor.id; });
+    setText('pf-opp', proofFor.title);
+    $('proof-form').reset();
+    $('pf-hint').hidden = true;
+    $('pf-actions').hidden = already;
+    $('pf-done').hidden = !already;
+    $('pf-send').hidden = true;
+    if (already) {
+      setText('pf-count', 'This application is already in your passport.');
+      prepareSend('pf', 'Proof of application: ' + proofFor.title, 'Opportunity: ' + proofFor.title + '\nI submitted my application. My proof is attached.');
+    }
+    proofDialog.showModal();
   });
+  if (proofDialog) {
+    document.querySelectorAll('[data-proof-close]').forEach(function (b) { b.addEventListener('click', function () { proofDialog.close(); }); });
+    proofDialog.addEventListener('click', function (e) { if (e.target === proofDialog) proofDialog.close(); });
+    $('proof-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var file = fileName($('pf-file'));
+      if (!file) { $('pf-hint').hidden = false; return; }
+      $('pf-hint').hidden = true;
+      state.apps.push({ id: proofFor.id, title: proofFor.title, proof: file, date: new Date().toISOString() });
+      save();
+      $('pf-actions').hidden = true;
+      $('pf-done').hidden = false;
+      setText('pf-count', 'Applications in your passport: ' + state.apps.length + ' / 5.');
+      var note = $('pf-note').value.trim();
+      prepareSend('pf', 'Proof of application: ' + proofFor.title,
+        'Opportunity: ' + proofFor.title + '\nSubmitted on: ' + today() + '\nProof file: ' + file + (note ? '\nNote: ' + note : '') + '\n\nMy proof is attached.');
+    });
+  }
 
-  // Passport outcome form
+  // Passport outcome form: file stays on the device, only its name is saved
   var form = $('outcome-form');
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var name = $('outcome-name').value.trim(), type = $('outcome-type').value, proof = $('outcome-proof').value.trim();
-    if (!name || !proof) { alert('Enter the opportunity name and a proof file name for this demo.'); return; }
+    var name = $('outcome-name').value.trim(), type = $('outcome-type').value, proof = fileName($('outcome-file'));
+    if (!name || !proof) { $('outcome-hint').hidden = false; return; }
+    $('outcome-hint').hidden = true;
     state.outcomes.push({ name: name, type: type, proof: proof, date: new Date().toISOString() });
     save();
-    $('outcome-name').value = ''; $('outcome-proof').value = '';
-    alert('Outcome added to this browser demo. A production site must securely upload and review the evidence.');
+    var label = type === 'received' ? 'I received an offer / selection' : 'I completed the opportunity';
+    $('outcome-done').hidden = false;
+    prepareSend('oc', 'Opportunity outcome: ' + name, 'Opportunity: ' + name + '\nOutcome: ' + label + '\nProof file: ' + proof + '\n\nMy proof is attached.');
+    form.reset();
   });
 
   // ---------- Opportunity topics, search and filters ----------
@@ -157,20 +217,7 @@
         '',
         'Suggested by: ' + val('sh-name') + (val('sh-role') ? ' (' + val('sh-role') + ')' : '')
       ].join('\n');
-      // Offer several ways to send: webmail links avoid the "no app associated" error on computers without an email app.
-      var to = share.dataset.email, subject = 'Opportunity for OPEN DOOR: ' + val('sh-title');
-      var enc = encodeURIComponent;
-      $('sh-gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + enc(to) + '&su=' + enc(subject) + '&body=' + enc(mailText);
-      $('sh-outlook').href = 'https://outlook.live.com/mail/0/deeplink/compose?to=' + enc(to) + '&subject=' + enc(subject) + '&body=' + enc(mailText);
-      $('sh-mailapp').href = 'mailto:' + to + '?subject=' + enc(subject) + '&body=' + enc(mailText);
-      $('sh-copied').hidden = true;
-      $('sh-send').hidden = false;
-      $('sh-send').scrollIntoView({ block: 'nearest' });
-    });
-    $('sh-copy').addEventListener('click', function () {
-      var done = function () { $('sh-copied').hidden = false; };
-      var text = 'To: ' + share.dataset.email + '\n\n' + mailText;
-      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
+      prepareSend('sh', 'Opportunity for OPEN DOOR: ' + val('sh-title'), mailText);
     });
   }
 

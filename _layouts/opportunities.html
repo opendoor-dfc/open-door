@@ -25,7 +25,7 @@ layout: page
 <div id="opp-list" class="card">
   {% for o in opps %}
   {% assign oid = o.path | split: "/" | last | remove: ".md" %}{% assign oregions = o.region | join: " " %}
-  <div class="opp" data-id="{{ oid }}" data-type="{{ o.type }}" data-topic="{{ o.topic }}" data-region="{{ o.region | join: '|' }}" data-search="{{ o.title | append: ' ' | append: o.subtopic | append: ' ' | append: o.specialty | append: ' ' | append: o.topic | append: ' ' | append: oregions | downcase | escape }}">
+  <div class="opp" data-id="{{ oid }}" data-title="{{ o.title | escape }}" data-type="{{ o.type }}" data-topic="{{ o.topic }}" data-region="{{ o.region | join: '|' }}" data-search="{{ o.title | append: ' ' | append: o.subtopic | append: ' ' | append: o.specialty | append: ' ' | append: o.topic | append: ' ' | append: oregions | downcase | escape }}">
     <div>
       <span class="pill">{{ o.type }}</span>{% if o.subtopic %}<span class="pill">{{ o.subtopic }}</span>{% endif %}{% for r in o.region %}<span class="pill">{{ r }}</span>{% endfor %}{% if o.verified %}<span class="pill verified">Verified ✓</span>{% endif %}
       <h3>{{ o.title }}</h3>
@@ -86,15 +86,31 @@ layout: page
     <button class="btn secondary" type="button" data-share-close>Cancel</button>
   </div>
   <p class="small muted">Next, choose how to send a prepared email to {{ site.contact_email }}. You send it from your own address, so we can reply to you. Nothing is stored on this website. We review every submission before it is published.</p>
-  <div id="sh-send" class="notice" hidden>
-    <p><strong>How do you want to send it?</strong></p>
-    <div class="actions" style="margin-top:10px">
-      <a class="btn" id="sh-gmail" href="#" target="_blank" rel="noopener">Gmail</a>
-      <a class="btn" id="sh-outlook" href="#" target="_blank" rel="noopener">Outlook</a>
-      <a class="btn secondary" id="sh-mailapp" href="#">Email app</a>
-      <button type="button" class="btn secondary" id="sh-copy">Copy text</button>
-    </div>
-    <p class="small" id="sh-copied" hidden style="margin-top:8px">Copied. Paste it into an email to <strong>{{ site.contact_email }}</strong>.</p>
+  {% include send-options.html prefix="sh" %}
+</form>
+</dialog>
+
+<dialog id="proof-dialog" aria-labelledby="proof-title">
+<form id="proof-form" novalidate>
+  <div class="row space" style="align-items:flex-start">
+    <h3 id="proof-title" style="margin:0">Mark as submitted</h3>
+    <button type="button" class="dialog-close" data-proof-close aria-label="Close">×</button>
   </div>
+  <p><strong id="pf-opp"></strong></p>
+  <p class="small muted">Add proof of your application, for example a screenshot of the confirmation email or page. It counts towards Stamp 2 in your Possibility Passport.</p>
+  <label for="pf-file">Proof of application *</label>
+  <input id="pf-file" type="file" accept="image/*,.pdf">
+  <label for="pf-note">Note (optional)</label>
+  <input id="pf-note" type="text" placeholder="e.g. submitted on the official portal">
+  <p id="pf-hint" class="small" style="color:#9d4b42" hidden>Please choose a file as proof.</p>
+  <div class="actions" style="margin-top:12px" id="pf-actions">
+    <button class="btn" type="submit">Save to my passport</button>
+    <button class="btn secondary" type="button" data-proof-close>Cancel</button>
+  </div>
+  <div id="pf-done" hidden>
+    <p class="small" style="margin-top:12px"><strong>Added to your passport.</strong> <span id="pf-count"></span> Now send your proof to our team so we can verify it.</p>
+    {% include send-options.html prefix="pf" attach=true %}
+  </div>
+  <p class="small muted" style="margin-top:10px">Your file stays on your device. This website only saves the file name in this browser. You send the file to us yourself by email.</p>
 </form>
 </dialog>

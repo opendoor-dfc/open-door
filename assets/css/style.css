@@ -173,3 +173,7 @@ label { display: block; font-weight: 650; margin: 12px 0 5px; }
 #share-dialog::backdrop { background: #18372b80; }
 .dialog-close { border: 0; background: none; font-size: 1.8rem; line-height: 1; color: var(--muted); cursor: pointer; padding: 0 4px; }
 @media (max-width: 560px) { .tabs-row { flex-direction: column; align-items: stretch; } .tabs-row > * { min-width: 0; max-width: 100%; } .share-open { width: 100%; } #share-dialog { padding: 16px; } }
+
+/* File pickers for proof of application / outcome */
+input[type=file] { display: block; width: 100%; padding: 10px; border: 1px dashed #bbc6bd; border-radius: 8px; background: #fff; color: var(--ink); }
+input[type=file]::file-selector-button { margin-right: 12px; border: 1px solid var(--green); background: var(--green); color: #fff; border-radius: 7px; padding: 7px 12px; font: inherit; font-weight: 700; cursor: pointer; }

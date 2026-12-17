@@ -34,7 +34,7 @@ cards:
     button: View passport
     link: /passport/
 
-future_title: Where we are going
+future_title: Our Vision
 future_items:
   - title: Ambassadors
     text: Girls who complete the Foundation Certificate can become OPEN DOOR Ambassadors. They run workshops, share skills with their peers and start local initiatives.
@@ -42,17 +42,16 @@ future_items:
     text: We are building a model that other communities can adapt, including girls in developing and conflict-affected regions.
 
 team_title: Our team
-team_text: We are part of the Women@Dior × UNESCO mentoring programme.
 team:
   - name: Aavani
     photo: ""
   - name: Asil
     photo: ""
-  - name: Mariam
+  - name: Diana
     photo: ""
   - name: Kathrin
     photo: ""
-  - name: Diana
+  - name: Mariam
     photo: ""
 
 closing: We build skills and create opportunities, not just awareness.

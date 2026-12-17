@@ -77,7 +77,7 @@ content:
           - { name: text, label: Short explanation, type: string }
       - name: lessons
         label: Lessons
-        description: "Each lesson has a comic, what students learn and a task they send to the team by email."
+        description: "Each lesson has a comic, what students learn and a task they do on paper."
         type: object
         list: true
         fields:

@@ -323,17 +323,6 @@
     box.scrollTo({ left: i * box.clientWidth, behavior: 'smooth' });
   });
 
-  document.querySelectorAll('form.task').forEach(function (f) {
-    f.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var n = f.dataset.task, text = $('task-' + n + '-text').value.trim(), name = $('task-' + n + '-name').value.trim();
-      if (!text) { $('task-' + n + '-hint').hidden = false; return; }
-      $('task-' + n + '-hint').hidden = true;
-      prepareSend('t' + n, f.dataset.module + ', Lesson ' + n + ' task',
-        (name ? 'Name: ' + name + '\n' : '') + 'Lesson: ' + f.dataset.lesson + '\nDate: ' + today() + '\n\nMy answer:\n' + text);
-    });
-  });
-
   var kc = window.OD_KC, kcForm = $('kc-form');
   if (kc && kcForm) {
     var kcDone = function () {

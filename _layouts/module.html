@@ -38,18 +38,11 @@ layout: default
     </div>
     {% endif %}
     {% if l.task %}
-    <form class="task" data-task="{{ n }}" data-lesson="{{ l.title | escape }}" data-module="{{ page.title | escape }}" novalidate>
+    <div class="task">
       <h3>Your task</h3>
       <p>{{ l.task }}</p>
-      <label for="task-{{ n }}-name">Your first name</label>
-      <input id="task-{{ n }}-name" type="text" autocomplete="given-name">
-      <label for="task-{{ n }}-text">Your answer</label>
-      <textarea id="task-{{ n }}-text" rows="4"></textarea>
-      <p class="small" id="task-{{ n }}-hint" style="color:#9d4b42" hidden>Please write your answer first.</p>
-      <button class="btn" type="submit" style="margin-top:10px">Send my task</button>
-      {% capture tprefix %}t{{ n }}{% endcapture %}
-      {% include send-options.html prefix=tprefix %}
-    </form>
+      <p class="small muted">Do this task on paper and keep your notes. The next lessons build on them.</p>
+    </div>
     {% endif %}
   </details>
   {% endfor %}

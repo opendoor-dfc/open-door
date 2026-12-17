@@ -228,8 +228,11 @@
       });
       $('quiz-hint').hidden = true;
     };
+    var intro = document.querySelector('.lead');
     var showOnly = function (id) {
       ['quiz-start', 'quiz-box', 'quiz-result'].forEach(function (x) { $(x).hidden = x !== id; });
+      // The introduction above the quiz is not needed once the result is shown.
+      if (intro) intro.hidden = id === 'quiz-result';
     };
     document.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('[data-quiz]');
@@ -247,9 +250,14 @@
         // On a tie, the most recent answer among the tied areas decides.
         var top = Math.max.apply(null, counts), best = counts.indexOf(top);
         for (var k = answers.length - 1; k >= 0; k--) { if (counts[answers[k]] === top) { best = answers[k]; break; } }
-        setText('quiz-result-text', 'Your area to explore: ' + fields[best] + '. Next, build your creative skills in the three Foundation modules. Then look for opportunities in ' + fields[best] + '.');
+        var texts = window.OD_QUIZ_TEXTS || [];
+        setText('quiz-result-title', 'Your result: ' + fields[best]);
+        setText('quiz-result-text', texts[best] || '');
         var link = $('quiz-result-link');
-        if (link) link.href = link.dataset.base + '?topic=' + encodeURIComponent(fields[best]);
+        if (link) {
+          link.href = link.dataset.base + '?topic=' + encodeURIComponent(fields[best]);
+          link.textContent = 'Explore ' + fields[best] + ' opportunities';
+        }
         showOnly('quiz-result');
       }
     });

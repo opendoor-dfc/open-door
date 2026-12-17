@@ -12,6 +12,13 @@ fields:
   - Commerce
   - Humanities
   - Cross-disciplinary
+# Result text for each area, in the same order as the fields above.
+field_texts:
+  - You enjoy finding out how things work, testing ideas and solving problems with facts. Fields like medicine, technology, engineering or the environment could suit you.
+  - You like planning, organising and turning ideas into something real. Fields like business, finance, marketing or starting your own project could suit you.
+  - You are curious about people, stories and society, and you like expressing your ideas. Fields like law, psychology, education, media or the arts could suit you.
+  - You like bringing people together and combining ideas from different areas. Fields like leadership, communication, sustainability or community projects could suit you.
+result_note: This is a first orientation, not a final answer. You can take the quiz again at any time.
 questions:
   - question: Which kind of problem would you most like to solve?
     answers:

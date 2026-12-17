@@ -155,8 +155,9 @@ content:
       - { name: title, label: Title, type: string }
       - { name: eyebrow, label: Small label above title, type: string }
       - { name: intro, label: Introduction, type: text }
-      - { name: notice, label: Highlighted note, type: text }
       - { name: fields, label: "Result fields (answer 1 → field 1, answer 2 → field 2 …)", type: string, list: true }
+      - { name: field_texts, label: "Result texts (same order as the result fields)", type: text, list: true }
+      - { name: result_note, label: Note below the result, type: text }
       - name: questions
         label: Questions
         type: object

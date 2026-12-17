@@ -18,13 +18,12 @@ layout: page
   </div>
 </div>
 <div id="quiz-result" class="card" hidden>
-  <h3>Your starting point</h3>
+  <h3 id="quiz-result-title"></h3>
   <p id="quiz-result-text"></p>
-  <p class="small muted">This is a broad area to explore, not a final career recommendation. You can retake the quiz or browse everything.</p>
+  {% if page.result_note %}<p class="small muted">{{ page.result_note }}</p>{% endif %}
   <div class="actions">
-    <a class="btn" href="{{ '/foundation/' | relative_url }}">Start the Foundation</a>
-    <a class="btn secondary" id="quiz-result-link" data-base="{{ '/opportunities/' | relative_url }}" href="{{ '/opportunities/' | relative_url }}">See matching opportunities</a>
+    <a class="btn" id="quiz-result-link" data-base="{{ '/opportunities/' | relative_url }}" href="{{ '/opportunities/' | relative_url }}">Explore opportunities</a>
     <button type="button" class="btn secondary" data-quiz="start">Retake quiz</button>
   </div>
 </div>
-<script>window.OD_QUIZ = {{ page.questions | jsonify }}; window.OD_QUIZ_FIELDS = {{ page.fields | jsonify }};</script>
+<script>window.OD_QUIZ = {{ page.questions | jsonify }}; window.OD_QUIZ_FIELDS = {{ page.fields | jsonify }}; window.OD_QUIZ_TEXTS = {{ page.field_texts | jsonify }};</script>

@@ -2,8 +2,7 @@
 layout: foundation
 title: Foundation Certificate
 eyebrow: Step 02 · Develop
-intro: Equip yourself with the creative and practical skills needed to chase your dreams. You learn through courses, storytelling, illustration, mind mapping, eco-challenges, comics and elevator pitches.
-notice: Complete the learning activities and required practical tasks in all three modules to earn the OPEN DOOR Foundation Certificate of Completion.
+intro: Build the creative skills that help you at school, at work and in life. In three modules you learn to think through problems, develop your ideas and present them with confidence. Each module has short lessons, small tasks and a knowledge check. Complete all three to earn the OPEN DOOR Foundation Certificate.
 pill: Beginner friendly
 certificate_note: "Certificate note: this is an OPEN DOOR-issued certificate of completion, not an externally accredited academic or professional qualification."
 ---

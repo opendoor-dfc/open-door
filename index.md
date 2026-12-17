@@ -20,7 +20,7 @@ cards:
     link: /path/
   - label: 02 / DEVELOP
     title: Foundation Certificate
-    text: Learn practical skills in three short modules.
+    text: Build creative thinking skills in three short modules.
     button: See the modules
     link: /foundation/
   - label: 03 / SHAPE

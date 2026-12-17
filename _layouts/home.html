@@ -18,7 +18,7 @@ layout: default
 </section>
 {% endif %}
 
-<div class="section-head"><div><h2>{{ page.journey_title }}</h2><div class="muted">{{ page.journey_subtitle }}</div></div></div>
+<div class="section-head"><div><h2>{{ page.journey_title }}</h2>{% if page.journey_subtitle %}<div class="muted">{{ page.journey_subtitle }}</div>{% endif %}</div></div>
 <div class="grid">
   {% for c in page.cards %}
   <article class="card">

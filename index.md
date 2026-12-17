@@ -11,7 +11,6 @@ why_text: |-
   OPEN DOOR helps them find their direction. We focus on soft and creative skills such as thinking through problems, developing ideas and presenting them with confidence. Then we connect girls with real opportunities, online and in hands-on workshops at schools. Our pilot starts with girls aged 16 to 18 at government schools in rural Kollam, Kerala, India.
 
 journey_title: How it works
-journey_subtitle: The programme has four steps. Each one builds on the one before.
 cards:
   - label: 01 / DISCOVER
     title: Find Your Path

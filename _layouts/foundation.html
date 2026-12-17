@@ -11,9 +11,9 @@ layout: page
       <div>
         <strong>{{ m.number }}. {{ m.title }}</strong>
         <p class="small muted">{{ m.summary }}</p>
-        {% assign body = m.content | strip %}{% if body != "" %}<div class="small">{{ m.content | markdownify }}</div>{% else %}<span class="pill">Content coming soon</span>{% endif %}
+        {% if m.lessons %}<p class="small module-status" data-module-status="{{ m.number }}">{{ m.lessons | size }} lessons with comics and a knowledge check</p>{% else %}<span class="pill">Content coming soon</span>{% endif %}
       </div>
-      <label class="checkrow"><input type="checkbox" data-module="{{ m.number }}"> <span class="small">Mark task complete</span></label>
+      {% if m.lessons %}<a class="btn" href="{{ m.url | relative_url }}" data-module-link="{{ m.number }}">Start module</a>{% endif %}
     </div>
     {% endfor %}
   </div>

@@ -67,7 +67,39 @@ content:
       - { name: number, label: Module number, type: number, required: true }
       - { name: title, label: Title, type: string, required: true }
       - { name: summary, label: "Focus (one sentence)", type: text }
-      - { name: body, label: "Module content (lessons, activities, tasks)", type: rich-text }
+      - { name: intro, label: "Introduction (shown at the top of the module page)", type: text }
+      - name: journey
+        label: Learning journey steps
+        type: object
+        list: true
+        fields:
+          - { name: step, label: Step, type: string }
+          - { name: text, label: Short explanation, type: string }
+      - name: lessons
+        label: Lessons
+        description: "Each lesson has a comic, what students learn and a task they send to the team by email."
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Lesson title, type: string }
+          - { name: learn, label: "What you learn (one line)", type: string }
+          - { name: task, label: Task, type: text }
+          - name: slides
+            label: Comic pages
+            type: image
+            list: true
+            options:
+              path: assets/images/modules
+      - { name: pass_mark, label: "Correct answers needed to pass", type: number }
+      - name: quiz
+        label: Knowledge check
+        type: object
+        list: true
+        fields:
+          - { name: question, label: Question, type: text }
+          - { name: options, label: "Answer options", type: string, list: true }
+          - { name: answer, label: "Correct option (0 = first, 1 = second, 2 = third, 3 = fourth)", type: number }
+      - { name: permalink, label: Page address, type: string, hidden: true }
 
   - name: resources
     label: Resources

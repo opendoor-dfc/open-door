@@ -32,11 +32,18 @@ kramdown:
 
 collections:
   modules:
-    output: false
+    output: true
   resources:
     output: false
   opportunities:
     output: false
+
+defaults:
+  - scope:
+      type: modules
+    values:
+      layout: module
+      permalink: /foundation/module-:name/
 
 nav:
   - title: About

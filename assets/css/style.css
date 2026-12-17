@@ -189,3 +189,37 @@ input[type=file]::file-selector-button { margin-right: 12px; border: 1px solid v
 
 /* Page introductions: keep lines readable */
 .lead { max-width: 46rem; }
+
+/* Module pages */
+.journey-steps { list-style: none; padding: 0; margin: 20px 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; counter-reset: j; }
+.journey-steps li { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .9rem; counter-increment: j; }
+.journey-steps strong { display: block; color: var(--navy); }
+.journey-steps strong::before { content: counter(j) ". "; }
+.journey-steps span { color: var(--muted); }
+.lessons { display: grid; gap: 14px; }
+.lesson > summary { cursor: pointer; list-style: none; display: grid; gap: 2px; }
+.lesson > summary::-webkit-details-marker { display: none; }
+.lesson > summary::after { content: "+"; position: absolute; right: 20px; top: 16px; font-size: 1.4rem; color: var(--navy); }
+.lesson { position: relative; }
+.lesson[open] > summary::after { content: "−"; }
+.lesson-num { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent, #3b5ba9); font-weight: 700; }
+.lesson-title { font-weight: 700; font-size: 1.1rem; color: var(--navy); padding-right: 28px; }
+.slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 16px; border-radius: 10px; background: #e9ecf4; scrollbar-width: thin; }
+.slides:focus-visible { outline: 3px solid var(--accent, #3b5ba9); outline-offset: 2px; }
+.slide { flex: 0 0 100%; scroll-snap-align: start; display: block; }
+.slide img { width: 100%; height: auto; display: block; }
+.slide-nav { display: flex; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+.slide-nav .btn { padding: 6px 14px; }
+.slide-hint { margin-left: auto; }
+.task { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.task h3 { margin: 0 0 4px; }
+.task label { display: block; margin: 10px 0 4px; font-weight: 600; }
+.knowledge-check { margin-top: 28px; }
+.kc-q { border: 0; padding: 0; margin: 0 0 18px; }
+.kc-q legend { margin-bottom: 4px; }
+.kc-q.kc-wrong legend { color: #9d4b42; }
+.kc-q.kc-wrong legend::after { content: "  Check again"; font-size: .8rem; font-weight: 400; }
+.module-status { margin-top: 6px; }
+@media (max-width: 560px) { .slide-hint { margin-left: 0; width: 100%; } }
+.module-status.done { color: #1f6b46; font-weight: 700; }
+#module-list { margin-top: 18px; }

@@ -63,6 +63,14 @@
     document.querySelectorAll('input[data-module]').forEach(function (box) {
       box.checked = state.modules.indexOf(Number(box.dataset.module)) !== -1;
     });
+    document.querySelectorAll('[data-module-status]').forEach(function (el) {
+      var num = Number(el.dataset.moduleStatus);
+      if (state.modules.indexOf(num) === -1) return;
+      el.textContent = 'Completed ✓';
+      el.classList.add('done');
+      var link = document.querySelector('[data-module-link="' + num + '"]');
+      if (link) { link.textContent = 'Review module'; link.classList.add('secondary'); }
+    });
     renderPassport();
   }
 
@@ -260,6 +268,81 @@
         }
         showOnly('quiz-result');
       }
+    });
+  }
+
+  // ---------- Module pages: comic slides, lesson tasks, knowledge check ----------
+  function slideIndex(box) { return Math.round(box.scrollLeft / Math.max(1, box.clientWidth)); }
+  function updateCount(box) {
+    var c = $(box.id + '-count');
+    if (c) c.textContent = (slideIndex(box) + 1) + ' / ' + box.children.length;
+  }
+  document.querySelectorAll('.slides').forEach(function (box) {
+    var t;
+    box.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(function () { updateCount(box); }, 80); });
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        var i = slideIndex(box) + (e.key === 'ArrowRight' ? 1 : -1);
+        box.scrollTo({ left: Math.max(0, Math.min(box.children.length - 1, i)) * box.clientWidth, behavior: 'smooth' });
+      }
+    });
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-slide]');
+    if (!b) return;
+    var box = $(b.dataset.target);
+    var i = Math.max(0, Math.min(box.children.length - 1, slideIndex(box) + Number(b.dataset.slide)));
+    box.scrollTo({ left: i * box.clientWidth, behavior: 'smooth' });
+  });
+
+  document.querySelectorAll('form.task').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var n = f.dataset.task, text = $('task-' + n + '-text').value.trim(), name = $('task-' + n + '-name').value.trim();
+      if (!text) { $('task-' + n + '-hint').hidden = false; return; }
+      $('task-' + n + '-hint').hidden = true;
+      prepareSend('t' + n, f.dataset.module + ', Lesson ' + n + ' task',
+        (name ? 'Name: ' + name + '\n' : '') + 'Lesson: ' + f.dataset.lesson + '\nDate: ' + today() + '\n\nMy answer:\n' + text);
+    });
+  });
+
+  var kc = window.OD_KC, kcForm = $('kc-form');
+  if (kc && kcForm) {
+    var kcDone = function () {
+      var box = $('kc-result');
+      box.textContent = '';
+      var p = document.createElement('p');
+      p.innerHTML = '<strong>Module ' + kc.module + ' completed.</strong> You passed the knowledge check. Your progress is saved on this device.';
+      box.appendChild(p);
+      box.hidden = false;
+    };
+    if (state.modules.indexOf(kc.module) !== -1) kcDone();
+    kcForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var picked = kc.answers.map(function (_, i) {
+        var r = kcForm.querySelector('input[name="kc-' + (i + 1) + '"]:checked');
+        return r ? Number(r.value) : null;
+      });
+      if (picked.indexOf(null) !== -1) { $('kc-hint').hidden = false; return; }
+      $('kc-hint').hidden = true;
+      var score = 0;
+      kcForm.querySelectorAll('fieldset').forEach(function (fs, i) {
+        var ok = picked[i] === kc.answers[i];
+        if (ok) score++;
+        fs.classList.toggle('kc-wrong', !ok);
+      });
+      var box = $('kc-result');
+      if (score >= kc.pass) {
+        if (state.modules.indexOf(kc.module) === -1) { state.modules.push(kc.module); save(); }
+        kcDone();
+        box.firstChild.insertAdjacentHTML('afterbegin', '<span>' + score + ' of ' + kc.answers.length + ' correct. </span>');
+      } else {
+        box.innerHTML = '<p><strong>' + score + ' of ' + kc.answers.length + ' correct.</strong> You need ' + kc.pass +
+          ' to pass. The questions marked in red need another look. Revisit the lessons and try again.</p>';
+        box.hidden = false;
+      }
+      box.scrollIntoView({ block: 'nearest' });
     });
   }
 

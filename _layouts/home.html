@@ -6,9 +6,9 @@ layout: default
     {% if page.eyebrow %}<div class="eyebrow">{{ page.eyebrow }}</div>{% endif %}
     <h1>{{ page.headline }}</h1>
     <p>{{ page.intro }}</p>
-    {% if page.button_text %}<div class="actions"><a class="btn gold" href="{{ page.button_link | relative_url }}">{{ page.button_text }} →</a></div>{% endif %}
+    {% if page.button_text %}<div class="actions"><a class="btn" href="{{ page.button_link | relative_url }}">{{ page.button_text }} →</a></div>{% endif %}
   </div>
-  {% include door.svg class="hero-door" %}
+  <img class="hero-logo" src="{{ '/assets/images/brand/opendoor-logo-white.png' | relative_url }}" alt="" width="548" height="376">
 </section>
 
 <div class="section-head"><div><h2>{{ page.journey_title }}</h2><div class="muted">{{ page.journey_subtitle }}</div></div></div>

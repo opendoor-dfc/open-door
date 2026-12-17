@@ -6,11 +6,9 @@ intro: Discover what you love, develop the skills to pursue it and shape your ow
 
 why_title: Why OPEN DOOR
 why_text: |-
-  In high school, everything revolves around finishing the syllabus and passing exams. What comes after school rarely gets space: which opportunities exist, which skills they require and which field fits your interests. Most students have to work this out on their own.
+  In high school, everything revolves around the syllabus and exams. Which opportunities exist after school, which skills do they require and which field fits you? Most girls have to figure this out alone.
 
-  OPEN DOOR brings these answers together in one place. Step by step, girls discover their interests, build the creative and soft skills they need and find real opportunities to apply for.
-
-  We don't stay online. We run the programme in short, hands-on workshops at schools. Our pilot starts with girls aged 16 to 18 at government schools in rural Kollam, Kerala, India.
+  OPEN DOOR answers these questions in one place, online and in hands-on workshops at schools. Our pilot starts with girls aged 16 to 18 at government schools in rural Kollam, Kerala, India.
 
 journey_title: How it works
 journey_subtitle: The programme has four steps. Each one builds on the one before.

@@ -173,9 +173,9 @@ input[type=file] { display: block; width: 100%; padding: 10px; border: 1px dashe
 input[type=file]::file-selector-button { margin-right: 12px; border: 1px solid var(--navy); background: var(--navy); color: #fff; border-radius: 7px; padding: 7px 12px; font: inherit; font-weight: 700; cursor: pointer; }
 
 /* About (home): intro, vision and team */
-.about-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin: 44px 0 8px; }
-.about-intro h2 { margin-bottom: 10px; }
-.about-intro p { margin: 0; color: var(--ink); font-size: 1.05rem; line-height: 1.65; max-width: 34rem; }
+.about-intro { margin: 44px 0 8px; max-width: 44rem; }
+.about-intro h2 { margin-bottom: 12px; }
+.about-intro p { margin: 0 0 14px; color: var(--ink); font-size: 1.05rem; line-height: 1.7; }
 .future-item { border-top: 2px solid var(--navy); padding-top: 14px; }
 .future-item p { margin: 6px 0 0; color: var(--muted); }
 .team { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 22px 28px; }
@@ -184,5 +184,5 @@ input[type=file]::file-selector-button { margin-right: 12px; border: 1px solid v
 .avatar-empty { display: grid; place-items: center; background: var(--soft); color: var(--steel); border: 2px dashed #c3cbdd; font-family: var(--serif); font-size: 2rem; }
 .team-name { font-weight: 700; color: var(--navy); }
 .closing { font-family: var(--serif); font-size: clamp(1.4rem, 3vw, 2rem); color: var(--navy); text-align: center; margin: 56px auto 0; max-width: 34rem; line-height: 1.25; }
-@media (max-width: 760px) { .about-intro { grid-template-columns: 1fr; gap: 24px; margin-top: 30px; } }
+@media (max-width: 760px) { .about-intro { margin-top: 30px; } }
 @media (max-width: 560px) { .team { justify-content: center; } }

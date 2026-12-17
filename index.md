@@ -4,18 +4,13 @@ title: About
 headline: Your next chapter starts here.
 intro: Discover what you love, develop the skills to pursue it and shape your own future.
 
-about_title: Who we are
-about_text: >-
-  OPEN DOOR is a student-led project. We help high school girls build creative
-  skills and find opportunities to use them. Our pilot starts with girls aged
-  16 to 18 at government schools in rural Kollam, Kerala, India.
-
 why_title: Why OPEN DOOR
-why_text: >-
-  Girls don't lack dreams. They lack chances to build the skills to pursue them.
-  Schools focus on finishing the syllabus and passing exams, and creative skills
-  are not part of the regular curriculum. Students rarely get practice or
-  guidance outside of that.
+why_text: |-
+  In high school, everything revolves around finishing the syllabus and passing exams. What comes after school rarely gets space: which opportunities exist, which skills they require and which field fits your interests. Most students have to work this out on their own.
+
+  OPEN DOOR brings these answers together in one place. Step by step, girls discover their interests, build the creative and soft skills they need and find real opportunities to apply for.
+
+  We don't stay online. We run the programme in short, hands-on workshops at schools. Our pilot starts with girls aged 16 to 18 at government schools in rural Kollam, Kerala, India.
 
 journey_title: How it works
 journey_subtitle: The programme has four steps. Each one builds on the one before.

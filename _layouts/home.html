@@ -11,11 +11,11 @@ layout: default
   <img class="hero-logo" src="{{ '/assets/images/brand/opendoor-logo-white.png' | relative_url }}" alt="" width="548" height="376">
 </section>
 
-{% if page.about_text or page.why_text %}
-<div class="about-intro">
-  {% if page.about_text %}<section><h2>{{ page.about_title }}</h2><p>{{ page.about_text }}</p></section>{% endif %}
-  {% if page.why_text %}<section><h2>{{ page.why_title }}</h2><p>{{ page.why_text }}</p></section>{% endif %}
-</div>
+{% if page.why_text %}
+<section class="about-intro">
+  <h2>{{ page.why_title }}</h2>
+  {{ page.why_text | markdownify }}
+</section>
 {% endif %}
 
 <div class="section-head"><div><h2>{{ page.journey_title }}</h2><div class="muted">{{ page.journey_subtitle }}</div></div></div>

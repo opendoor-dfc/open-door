@@ -100,10 +100,8 @@ content:
       - { name: intro, label: Introduction, type: text }
       - { name: button_text, label: Button text, type: string }
       - { name: button_link, label: "Button link (e.g. /path/)", type: string }
-      - { name: about_title, label: "Who we are: title", type: string }
-      - { name: about_text, label: "Who we are: text", type: text }
       - { name: why_title, label: "Why: title", type: string }
-      - { name: why_text, label: "Why: text", type: text }
+      - { name: why_text, label: "Why: text (empty line = new paragraph)", type: text }
       - { name: journey_title, label: "Journey: title", type: string }
       - { name: journey_subtitle, label: "Journey: subtitle", type: string }
       - name: cards

@@ -1,7 +1,7 @@
 ---
 number: 1
 title: Creative Thinking & Problem-Solving
-summary: Learn to think differently and generate ideas.
+summary: Learn to spot real problems and find creative ways to solve them.
 permalink: /foundation/module-1/
 intro: Six short lessons in comic form. In each lesson you learn one step of creative problem-solving and try it out yourself. At the end, a knowledge check completes the module.
 journey:

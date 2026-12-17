@@ -2,8 +2,7 @@
 layout: path
 title: Find Your Path
 eyebrow: Step 01 · Discover
-intro: Not sure where to begin? Find out how you like to think and create, and which area to explore first.
-notice: This quiz offers starting points for exploration. It does not decide your career or limit what you can pursue.
+intro: This quiz gives you a starting point. You will answer a few questions about your interests and how you approach tasks and challenges. There are no right or wrong answers. The result does not decide your career or limit what you can do. It is simply a first orientation.
 # Each question has four answers. Answer 1 always points to the first field below, answer 2 to the second, and so on.
 fields:
   - Science

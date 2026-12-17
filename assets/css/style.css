@@ -186,3 +186,6 @@ input[type=file]::file-selector-button { margin-right: 12px; border: 1px solid v
 .closing { font-family: var(--serif); font-size: clamp(1.4rem, 3vw, 2rem); color: var(--navy); text-align: center; margin: 56px auto 0; max-width: 34rem; line-height: 1.25; }
 @media (max-width: 760px) { .about-intro { margin-top: 30px; } }
 @media (max-width: 560px) { .team { justify-content: center; } }
+
+/* Page introductions: keep lines readable */
+.lead { max-width: 46rem; }

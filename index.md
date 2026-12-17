@@ -15,22 +15,22 @@ journey_subtitle: The programme has four steps. Each one builds on the one befor
 cards:
   - label: 01 / DISCOVER
     title: Find Your Path
-    text: Find out which subjects and careers suit you.
-    button: Take a career quiz
+    text: Explore your interests and find the professional area that suits you.
+    button: Take the quiz
     link: /path/
   - label: 02 / DEVELOP
     title: Foundation Certificate
-    text: Build creative thinking skills in three short modules.
+    text: Build soft skills in three short modules, from solving problems to presenting your ideas.
     button: See the modules
     link: /foundation/
   - label: 03 / SHAPE
     title: Opportunities Hub
-    text: Find scholarships, internships, free courses and competitions.
+    text: Find scholarships, internships, free courses and competitions that fit your interests.
     button: Browse opportunities
     link: /opportunities/
   - label: 04 / TRACK
     title: Possibility Passport
-    text: Keep a record of your learning and applications.
+    text: Keep track of your progress, applications and achievements.
     button: View passport
     link: /passport/
 

@@ -244,7 +244,9 @@
         if (qi < questions.length - 1) { qi++; render(); return; }
         var counts = fields.map(function () { return 0; });
         answers.forEach(function (a) { counts[a]++; });
-        var best = counts.indexOf(Math.max.apply(null, counts));
+        // On a tie, the most recent answer among the tied areas decides.
+        var top = Math.max.apply(null, counts), best = counts.indexOf(top);
+        for (var k = answers.length - 1; k >= 0; k--) { if (counts[answers[k]] === top) { best = answers[k]; break; } }
         setText('quiz-result-text', 'Your area to explore: ' + fields[best] + '. Next, build your creative skills in the three Foundation modules. Then look for opportunities in ' + fields[best] + '.');
         var link = $('quiz-result-link');
         if (link) link.href = link.dataset.base + '?topic=' + encodeURIComponent(fields[best]);

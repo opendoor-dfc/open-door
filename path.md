@@ -4,6 +4,9 @@ title: Find Your Path
 eyebrow: Step 01 · Discover
 intro: This quiz gives you a starting point. You will answer a few questions about your interests and how you approach tasks and challenges. There are no right or wrong answers. The result does not decide your career or limit what you can do. It is simply a first orientation.
 # Each question has four answers. Answer 1 always points to the first field below, answer 2 to the second, and so on.
+# The questions follow Holland's RIASEC interest types (as used in the O*NET Interest Profiler):
+# Science = investigative and realistic, Commerce = enterprising and conventional,
+# Humanities = artistic and social (understanding people), Cross-disciplinary = social (bringing people together) and mixed profiles.
 fields:
   - Science
   - Commerce
@@ -28,4 +31,34 @@ questions:
       - Finance, marketing or starting a company
       - Law, psychology, politics, literature or the arts
       - Leadership, communication, digital skills or sustainability
+  - question: Which school project would you enjoy most?
+    answers:
+      - Running an experiment and analysing the results
+      - Organising a school fair and managing the money
+      - Writing a story, a play or an article for the school magazine
+      - Planning a campaign that brings different groups together to solve a local problem
+  - question: In a group task, which role do you usually take?
+    answers:
+      - I check the facts and find out how things work
+      - I plan, organise and keep track of tasks and deadlines
+      - I come up with ideas and explain them in my own words
+      - I bring people together and keep everyone motivated
+  - question: How would you like to spend a free afternoon?
+    answers:
+      - Fixing or building something, or watching a science video
+      - Selling something I made or planning how to save money
+      - Reading, drawing, writing or listening to other people's stories
+      - Volunteering or organising something for my community
+  - question: Which sentence describes you best?
+    answers:
+      - I like clear facts and finding out why things happen
+      - I like setting goals and convincing others of my ideas
+      - I like expressing myself and understanding how people think
+      - I like combining ideas from very different areas
+  - question: Where would you most like to work one day?
+    answers:
+      - In a lab, a hospital, a workshop or out in nature
+      - In an office, a shop or my own business
+      - In a classroom, a studio, a newsroom or a courtroom
+      - In different places, on projects with many kinds of people
 ---

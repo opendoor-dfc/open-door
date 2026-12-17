@@ -11,6 +11,13 @@ layout: default
   <img class="hero-logo" src="{{ '/assets/images/brand/opendoor-logo-white.png' | relative_url }}" alt="" width="548" height="376">
 </section>
 
+{% if page.about_text or page.why_text %}
+<div class="about-intro">
+  {% if page.about_text %}<section><h2>{{ page.about_title }}</h2><p>{{ page.about_text }}</p></section>{% endif %}
+  {% if page.why_text %}<section><h2>{{ page.why_title }}</h2><p>{{ page.why_text }}</p></section>{% endif %}
+</div>
+{% endif %}
+
 <div class="section-head"><div><h2>{{ page.journey_title }}</h2><div class="muted">{{ page.journey_subtitle }}</div></div></div>
 <div class="grid">
   {% for c in page.cards %}
@@ -22,3 +29,26 @@ layout: default
   </article>
   {% endfor %}
 </div>
+
+{% if page.future_items %}
+<div class="section-head"><div><h2>{{ page.future_title }}</h2></div></div>
+<div class="grid three future">
+  {% for f in page.future_items %}
+  <div class="future-item"><h3>{{ f.title }}</h3><p>{{ f.text }}</p></div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if page.team %}
+<div class="section-head"><div><h2>{{ page.team_title }}</h2>{% if page.team_text %}<div class="muted">{{ page.team_text }}</div>{% endif %}</div></div>
+<ul class="team">
+  {% for m in page.team %}
+  <li>
+    {% if m.photo and m.photo != "" %}<img class="avatar" src="{{ m.photo | relative_url }}" alt="" width="88" height="88" loading="lazy">{% else %}<span class="avatar avatar-empty" aria-hidden="true">{{ m.name | slice: 0 }}</span>{% endif %}
+    <span class="team-name">{{ m.name }}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+{% if page.closing %}<p class="closing">{{ page.closing }}</p>{% endif %}

@@ -17,7 +17,7 @@ why_text: >-
   are not part of the regular curriculum. Students rarely get practice or
   guidance outside of that.
 
-journey_title: Your journey, your pace.
+journey_title: How it works
 journey_subtitle: The programme has four steps. Each one builds on the one before.
 cards:
   - label: 01 / DISCOVER
@@ -45,8 +45,6 @@ future_title: Where we are going
 future_items:
   - title: Ambassadors
     text: Girls who complete the Foundation Certificate can become OPEN DOOR Ambassadors. They run workshops, share skills with their peers and start local initiatives.
-  - title: A global network
-    text: Girls in different places exchange experiences, customs and ideas with each other.
   - title: Beyond Kerala
     text: We are building a model that other communities can adapt, including girls in developing and conflict-affected regions.
 

@@ -32,7 +32,7 @@ layout: default
 
 {% if page.future_items %}
 <div class="section-head"><div><h2>{{ page.future_title }}</h2></div></div>
-<div class="grid three future">
+<div class="grid {% if page.future_items.size == 2 %}two{% else %}three{% endif %} future">
   {% for f in page.future_items %}
   <div class="future-item"><h3>{{ f.title }}</h3><p>{{ f.text }}</p></div>
   {% endfor %}

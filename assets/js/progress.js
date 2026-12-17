@@ -245,7 +245,7 @@
         var counts = fields.map(function () { return 0; });
         answers.forEach(function (a) { counts[a]++; });
         var best = counts.indexOf(Math.max.apply(null, counts));
-        setText('quiz-result-text', 'You may enjoy exploring ' + fields[best] + ' and related areas. Try a Foundation module and browse opportunities in this topic.');
+        setText('quiz-result-text', 'Your area to explore: ' + fields[best] + '. Next, build your creative skills in the three Foundation modules. Then look for opportunities in ' + fields[best] + '.');
         var link = $('quiz-result-link');
         if (link) link.href = link.dataset.base + '?topic=' + encodeURIComponent(fields[best]);
         showOnly('quiz-result');

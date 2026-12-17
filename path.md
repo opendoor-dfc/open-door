@@ -2,7 +2,7 @@
 layout: path
 title: Find Your Path
 eyebrow: Step 01 · Discover
-intro: Not sure where to begin? Let's explore what you enjoy learning, doing and building.
+intro: Not sure where to begin? Find out how you like to think and create, and which area to explore first.
 notice: This quiz offers starting points for exploration. It does not decide your career or limit what you can pursue.
 # Each question has four answers. Answer 1 always points to the first field below, answer 2 to the second, and so on.
 fields:
@@ -11,22 +11,22 @@ fields:
   - Humanities
   - Cross-disciplinary
 questions:
-  - question: Which school subject do you enjoy most?
+  - question: Which kind of problem would you most like to solve?
     answers:
-      - Biology, chemistry, physics or maths
-      - Business, economics or accounting
-      - History, literature, languages or social studies
-      - A mix of everything, I like projects that combine subjects
-  - question: Which activity sounds most interesting?
+      - How something works in nature, the body or technology
+      - How to turn an idea into a small business that people need
+      - Why people think, feel and live the way they do
+      - A problem in my community that needs many different skills
+  - question: How do you like to create?
     answers:
-      - Doing an experiment or building something technical
-      - Planning a small business or managing a budget
-      - Writing an essay, debating or researching how people live
-      - Leading a team project, creating content or solving a community problem
+      - Experimenting, testing and building things
+      - Planning, budgeting and pitching ideas
+      - Writing, drawing, telling stories or debating
+      - Leading a team and mixing different ideas
   - question: What would you like to explore more?
     answers:
-      - Medicine, technology, engineering or the environment
+      - Medicine, engineering, technology or the environment
       - Finance, marketing or starting a company
-      - Law, psychology, politics or the arts
+      - Law, psychology, politics, literature or the arts
       - Leadership, communication, digital skills or sustainability
 ---

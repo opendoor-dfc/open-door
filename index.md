@@ -6,9 +6,9 @@ intro: Discover what you love, develop the skills to pursue it and shape your ow
 
 why_title: Why OPEN DOOR
 why_text: |-
-  In high school, everything revolves around the syllabus and exams. Which opportunities exist after school, which skills do they require and which field fits you? Most girls have to figure this out alone.
+  In high school, everything revolves around the syllabus and exams. Which skills matter beyond textbook knowledge, which professional area could suit you and which opportunities are out there? Most girls have to figure this out alone.
 
-  OPEN DOOR helps them find their direction. We focus on soft and creative skills such as thinking through problems, developing ideas and presenting them with confidence. Then we connect girls with real opportunities, online and in hands-on workshops at schools. Our pilot starts with girls aged 16 to 18 at government schools in rural Kollam, Kerala, India.
+  OPEN DOOR helps them find their direction through in-person workshops built on our online platform. The workshops focus on soft skills such as solving problems, developing ideas and presenting them with confidence. We also connect girls with real opportunities such as scholarships, internships and competitions. Our pilot starts with girls aged 16 to 18 at government schools in rural Kollam, Kerala, India.
 
 journey_title: How it works
 cards:

@@ -45,13 +45,13 @@ team:
   - name: Aavani
     photo: ""
   - name: Asil
-    photo: ""
+    photo: /assets/images/team/asil.webp
   - name: Diana
     photo: ""
   - name: Kathrin
-    photo: ""
+    photo: /assets/images/team/kathrin.webp
   - name: Mariam
-    photo: ""
+    photo: /assets/images/team/mariam.webp
 
 closing: We build skills and create opportunities, not just awareness.
 ---

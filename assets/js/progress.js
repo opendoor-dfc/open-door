@@ -10,10 +10,11 @@
       if (s && s.modules && s.apps && s.outcomes) {
         // Drop ticks for modules that no longer exist (the programme went from 6 to 3 modules).
         s.modules = s.modules.filter(function (n) { return n >= 1 && n <= TOTAL; });
+        s.read = s.read || {};
         return s;
       }
     } catch (e) {}
-    return { modules: [], apps: [], outcomes: [] };
+    return { modules: [], apps: [], outcomes: [], read: {} };
   }
   var state = load();
 
@@ -276,7 +277,33 @@
   function updateCount(box) {
     var c = $(box.id + '-count');
     if (c) c.textContent = (slideIndex(box) + 1) + ' / ' + box.children.length;
+    if (slideIndex(box) >= box.children.length - 1) markRead(Number(box.id.split('-')[1]));
   }
+  // A comic counts as read once it has been clicked through to its last page.
+  function readList() {
+    var kc = window.OD_KC;
+    if (!kc) return [];
+    return state.read[kc.module] || (state.read[kc.module] = []);
+  }
+  function markRead(n) {
+    var list = readList();
+    if (!window.OD_KC || list.indexOf(n) !== -1) return;
+    list.push(n);
+    save();
+    updateLock();
+  }
+  function updateLock() {
+    var kc = window.OD_KC, form = $('kc-form');
+    if (!kc || !form) return;
+    var list = readList();
+    document.querySelectorAll('[data-read]').forEach(function (el) { el.hidden = list.indexOf(Number(el.dataset.read)) === -1; });
+    var done = kc.comics.filter(function (n) { return list.indexOf(n) !== -1; }).length;
+    var open = done >= kc.comics.length || state.modules.indexOf(kc.module) !== -1;
+    form.hidden = !open;
+    $('kc-locked').hidden = open;
+    setText('kc-read-count', done + ' of ' + kc.comics.length + ' comics read.');
+  }
+  updateLock();
   document.querySelectorAll('.slides').forEach(function (box) {
     var t;
     box.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(function () { updateCount(box); }, 80); });
@@ -349,7 +376,7 @@
   window.OD = {
     clear: function () {
       if (!confirm('Delete your saved progress on this device?')) return;
-      state = { modules: [], apps: [], outcomes: [] };
+      state = { modules: [], apps: [], outcomes: [], read: {} };
       try { localStorage.removeItem(KEY); } catch (e) {}
       updateAll();
     }

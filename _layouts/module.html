@@ -20,6 +20,7 @@ layout: default
       <span class="lesson-num">Lesson {{ n }}</span>
       <span class="lesson-title">{{ l.title }}</span>
       <span class="small muted">{{ l.learn }}</span>
+      {% if l.slides %}<span class="small lesson-read" data-read="{{ n }}" hidden>Comic read ✓</span>{% endif %}
     </summary>
     {% if l.slides %}
     <div class="slides" id="slides-{{ n }}" tabindex="0" aria-label="Comic for lesson {{ n }}, use the arrows to browse">
@@ -58,6 +59,7 @@ layout: default
 <section class="card knowledge-check" id="knowledge-check">
   <h2>Knowledge check</h2>
   <p class="muted">{{ page.quiz | size }} questions. Choose the one best answer for each. You need {{ page.pass_mark }} correct answers to complete the module.</p>
+  <div class="notice" id="kc-locked" hidden><p>Read all comics to unlock the knowledge check. Click through each comic to its last page. <strong id="kc-read-count"></strong></p></div>
   <form id="kc-form" novalidate>
     {% for q in page.quiz %}{% assign qn = forloop.index %}
     <fieldset class="kc-q">
@@ -72,7 +74,7 @@ layout: default
   </form>
   <div id="kc-result" class="notice" hidden></div>
 </section>
-<script>window.OD_KC = { module: {{ page.number }}, pass: {{ page.pass_mark }}, answers: [{% for q in page.quiz %}{{ q.answer }}{% unless forloop.last %},{% endunless %}{% endfor %}] };</script>
+<script>window.OD_KC = { module: {{ page.number }}, comics: [{% for l in page.lessons %}{% if l.slides %}{{ forloop.index }},{% endif %}{% endfor %}], pass: {{ page.pass_mark }}, answers: [{% for q in page.quiz %}{{ q.answer }}{% unless forloop.last %},{% endunless %}{% endfor %}] };</script>
 {% endif %}
 {% else %}
 <p><span class="pill">Content coming soon</span></p>
